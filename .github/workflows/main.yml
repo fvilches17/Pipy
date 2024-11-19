@@ -8,4 +8,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Hello
-        run: echo hello
+        shell: pwsh
+        working-directory: scripts
+        run: greeters.ps1 -fname Francisco -lname Vilches
