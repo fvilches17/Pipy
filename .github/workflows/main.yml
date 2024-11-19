@@ -2,6 +2,9 @@ name: Playground
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
   DoIt:
