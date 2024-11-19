@@ -1,0 +1,11 @@
+name: Playground
+
+on:
+  workflow_dispatch:
+
+jobs:
+  DoIt:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hello
+        run: echo hello
