@@ -1,0 +1,16 @@
+name: deploy
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [main]
+    types:
+      - completed
+
+jobs:
+  do-it:
+    runs-on: ubuntu-latest
+    steps:
+      - name: say hello
+        run: echo hello
+  
