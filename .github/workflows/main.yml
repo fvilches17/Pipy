@@ -1,4 +1,4 @@
-name: Playground
+name: main
 
 on:
   workflow_dispatch:
