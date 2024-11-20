@@ -7,7 +7,7 @@ on:
       - main
 
 jobs:
-  DoIt:
+  do-it:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4.2.2
@@ -18,3 +18,10 @@ jobs:
         run: ./greeter.ps1 `
           -fname Francisco `
           -lname Vilches
+  
+  do-it-some-more:
+    runs-on: ubuntu-latest
+    needs: [do-it]
+    steps:
+      - name: Hello again
+        run: echo hello again
