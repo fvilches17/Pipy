@@ -15,8 +15,7 @@ jobs:
       - uses: actions/checkout@v4.2.2
       
       - name: Hello
-        shell: pwsh
         working-directory: scripts
-        run: ./greeter.ps1 `
-          -fname Francisco `
+        run: ./greeter.ps1 \
+          -fname Francisco \
           -lname Vilches
