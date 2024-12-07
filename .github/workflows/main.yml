@@ -16,6 +16,7 @@ jobs:
       
       - name: Hello
         working-directory: scripts
-        run: ./greeter.ps1 \
-          -fname Francisco \
+        shell: pwsh
+        run: ./greeter.ps1 `
+          -fname Francisco `
           -lname Vilches
