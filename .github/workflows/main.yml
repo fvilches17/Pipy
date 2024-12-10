@@ -1,22 +1,15 @@
 name: main
 
 on:
-  push:
-    branches: [ main ]
+  pull_request:
+    types: 
+      - opened
+      - edited
   workflow_dispatch:
 
 jobs:
   do-it:
     runs-on: ubuntu-latest
     steps:
-      - name: print dotnet version
-        run: dotnet --version
-    
-      - uses: actions/checkout@v4.2.2
-      
-      - name: Hello
-        working-directory: scripts
-        shell: pwsh
-        run: ./greeter.ps1 `
-          -fname Francisco `
-          -lname Vilches
+      - name: say hi
+        run: echo hi
