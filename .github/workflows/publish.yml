@@ -1,0 +1,16 @@
+name: Publish
+
+on:
+  workflow_call:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "building ..."
+
+  publish:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - run: echo "publishing ..."
