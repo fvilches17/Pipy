@@ -1,15 +1,12 @@
 name: main
 
 on:
-  pull_request:
-    types: 
-      - opened
-      - edited
   workflow_dispatch:
 
 jobs:
-  do-it:
-    runs-on: ubuntu-latest
-    steps:
-      - name: say hi
-        run: echo hi
+  publish:
+    uses: ./.github/workflows/publish.yml
+
+  deploy:
+    uses: ./.github/workflows/deploy.yml
+    needs: publish
