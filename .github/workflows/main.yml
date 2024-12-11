@@ -8,5 +8,7 @@ jobs:
     uses: ./.github/workflows/publish.yml
 
   deploy:
-    uses: ./.github/workflows/deploy.yml
     needs: publish
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: Development
