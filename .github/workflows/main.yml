@@ -11,12 +11,14 @@ jobs:
   set-workflow-variables:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
       - name: Set PR validation variables
         run: echo "setting workflow variables ..."
 
   run-integration-tests:
-    name: Int Tests baby
     needs: set-workflow-variables
     uses: ./.github/workflows/int.yml
+
+  run-unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Running unit tests ..."
