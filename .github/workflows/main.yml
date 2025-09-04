@@ -18,4 +18,4 @@ jobs:
 
   run-integration-tests:
     needs: set-workflow-variables
-    uses: ./.github/workflows/stages/int.yml
+    uses: ./.github/workflows/int.yml
