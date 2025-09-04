@@ -10,56 +10,32 @@ on:
   workflow_dispatch:
 
 jobs:
-  a:
+  set-workflow-variables:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "do it ..."
+      - name: Set PR validation variables
+        run: echo "setting workflow variables ..."
 
-  b:
-    runs-on: ubuntu-latest
+  run-legacy-integration-tests:
+    needs: set-workflow-variables
+    runs-on: windows-latest
     steps:
-      - run: echo "do it ..."
+      - name: Run legacy integration tests
+        run: echo "running legacy integration tests ..."
 
-  c:
+  run-integration-tests:
+    needs: set-workflow-variables
     runs-on: ubuntu-latest
-    needs:
-      - a
-      - b
+    strategy:
+      matrix:
+        shard_number: [1, 2, 3, 4]
     steps:
-      - run: echo "do it ..."
+      - name: Run integration tests shard ${{ matrix.shard_number }}
+        run: echo "running integration tests shard ${{ matrix.shard_number }} ..."
 
-  d:
-    runs-on: ubuntu-latest
-    needs: c
+  run-unit-tests:
+    needs: set-workflow-variables
+    runs-on: windows-latest
     steps:
-      - run: echo "do it ..."
-
-  e:
-    runs-on: ubuntu-latest
-    needs: c
-    steps:
-      - run: echo "do it ..."
-
-  # set-workflow-variables:
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - name: Set PR validation variables
-  #       run: echo "setting workflow variables ..."
-
-  # run-integration-tests:
-  #   needs: set-workflow-variables
-  #   uses: ./.github/workflows/int.yml
-
-  # run-unit-tests:
-  #   runs-on: ubuntu-latest
-  #   needs: set-workflow-variables
-  #   steps:
-  #     - run: echo "Running unit tests ..."
-
-  # run-cleanup:
-  #   runs-on: ubuntu-latest
-  #   needs:
-  #     - run-integration-tests
-  #     - run-unit-tests
-  #   steps:
-  #     - run: echo "Cleaning up ..."
+      - name: Run unit tests
+        run: echo "running unit tests ..."
