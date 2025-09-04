@@ -17,5 +17,6 @@ jobs:
         run: echo "setting workflow variables ..."
 
   run-integration-tests:
+    name: Int Tests baby
     needs: set-workflow-variables
     uses: ./.github/workflows/int.yml
