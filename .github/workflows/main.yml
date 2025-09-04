@@ -9,33 +9,13 @@ on:
 
 jobs:
   set-workflow-variables:
-    name: Set workflow variables
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
       - name: Set PR validation variables
-        run: echo setting pr validation variables
+        run: echo "setting workflow variables ..."
 
-      - name: Set skipPrValidation variable
-        run: echo setting skipPrValidation variable
-
-  run-legacy-integration-tests:
-    name: Run legacy integration tests
-    runs-on: windows-latest
-    needs: set-workflow-variables
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Legacy Tests
-        run: echo running legacy tests
-  
   run-integration-tests:
-    name: Run integration tests
-    runs-on: ubuntu-latest
     needs: set-workflow-variables
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Legacy Tests
-        run: echo running tests
+    uses: ./.github/workflows/stages/int.yml
