@@ -10,6 +10,22 @@ on:
   workflow_dispatch:
 
 jobs:
+  print-bicep-info:
+    runs-on: ubuntu-latest
+    steps:
+      - name: bicep version
+        run: bicep version
+        continue-on-error: true
+      - name: bicep version 2
+        run: bicep --version
+        continue-on-error: true
+      - name: bicep help
+        run: bicep help
+        continue-on-error: true
+      - name: bicep help 2
+        run: bicep --help
+        continue-on-error: true
+
   set-workflow-variables:
     runs-on: ubuntu-latest
     steps:
