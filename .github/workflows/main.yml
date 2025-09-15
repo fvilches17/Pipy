@@ -1,57 +1,11 @@
-name: pr.validations.sourcecode
-
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
-  workflow_dispatch:
+on: push
 
 jobs:
-  print-bicep-info:
+  run:
     runs-on: ubuntu-latest
     steps:
-      - name: bicep version
-        run: bicep version
-        continue-on-error: true
-      - name: bicep version 2
-        run: bicep --version
-        continue-on-error: true
-      - name: bicep help
-        run: bicep help
-        continue-on-error: true
-      - name: bicep help 2
-        run: bicep --help
-        continue-on-error: true
-
-  set-workflow-variables:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Set PR validation variables
-        run: echo "setting workflow variables ..."
-
-  run-legacy-integration-tests:
-    needs: set-workflow-variables
-    runs-on: windows-latest
-    steps:
-      - name: Run legacy integration tests
-        run: echo "running legacy integration tests ..."
-
-  run-integration-tests:
-    needs: set-workflow-variables
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        shard_number: [1, 2, 3, 4]
-    steps:
-      - name: Run integration tests shard ${{ matrix.shard_number }}
-        run: echo "running integration tests shard ${{ matrix.shard_number }} ..."
-
-  run-unit-tests:
-    needs: set-workflow-variables
-    runs-on: windows-latest
-    steps:
-      - name: Run unit tests
-        run: echo "running unit tests ..."
+      - name: Setup .NET Core SDK
+        uses: actions/setup-dotnet@d4c94342e560b34958eacfc5d055d21461ed1c5d
+        with:
+          dotnet-version: 8.0.x
+                
