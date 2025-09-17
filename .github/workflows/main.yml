@@ -4,8 +4,7 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Setup .NET Core SDK
-        uses: actions/setup-dotnet@d4c94342e560b34958eacfc5d055d21461ed1c5d
-        with:
-          dotnet-version: 8.0.x
+      - name: Greet
+        shell: pwsh
+        run: ./.github/workflows/greet.ps1
                 
