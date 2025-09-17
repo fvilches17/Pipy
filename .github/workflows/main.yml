@@ -15,4 +15,5 @@ jobs:
 
       - name: Print output
         run: Write-Output "Greeting is ${{ steps.create-greeting.outputs.greeting }}"
+        shell: pwsh
                 
