@@ -8,5 +8,5 @@ jobs:
     
       - name: Greet
         shell: pwsh
-        run: ./.github/workflows/greet.ps1
+        run: ./.github/workflows/greet.ps1 -name "Alice"
                 
