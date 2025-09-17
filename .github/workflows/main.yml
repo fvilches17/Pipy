@@ -11,9 +11,9 @@ jobs:
       - name: Create greeting
         id: create-greeting
         shell: pwsh
-        run: ./.github/workflows/greet.ps1 -name "Alice"
+        run: ./.github/workflows/greet.ps1 -name "Alice" -outputKey "oooooh"
 
       - name: Print output
-        run: Write-Output "Greeting is ${{ steps.create-greeting.outputs.greeting }}"
+        run: Write-Output "Greeting is ${{ steps.create-greeting.outputs.oooooh }}"
         shell: pwsh
                 

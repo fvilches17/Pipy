@@ -1,8 +1,9 @@
 param (
-    [string]$name
+    [string]$name,
+    [string]$outputKey
 )
 
-Write-Output "greeting=Hello $name" | Out-File $env:GITHUB_OUTPUT -Append
+Write-Output "$outputKey=Hello $name" | Out-File $env:GITHUB_OUTPUT -Append
 
 # Print debug info
 Write-Output "::debug::Triggered by GitHub event: $env:GITHUB_EVENT_NAME"
