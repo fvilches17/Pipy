@@ -8,12 +8,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
     
-      - name: Create greeting
-        id: create-greeting
-        shell: pwsh
-        run: ./.github/workflows/greet.ps1 -name "Alice" -outputKey "oooooh"
+      - uses: ./github/actions/greet
+        name: greet
+        id: greet
 
-      - name: Print output
-        run: Write-Output "Greeting is ${{ steps.create-greeting.outputs.oooooh }}"
-        shell: pwsh
+      - name: print greeting
+        run: echo "greeting is ${{ steps.greet.outputs.greeting }}"
                 

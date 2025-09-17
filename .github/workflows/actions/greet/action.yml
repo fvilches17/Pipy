@@ -1,0 +1,16 @@
+name: Greet
+description: Greet
+outputs:
+    greeting:
+        value: ${{ steps.greet.outputs.greeting }}
+        description: Whether to skip PR validation
+runs:
+    using: composite
+    steps:
+        - name: Greet
+          id: greet
+          shell: pwsh
+          run: |
+            $eventName = "${{ github.event_name }}"
+            Write-Output "event name: $eventName"
+            echo "greeting=sup frankie" >> $env:GITHUB_OUTPUT
