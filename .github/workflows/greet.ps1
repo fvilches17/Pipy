@@ -1,1 +1,5 @@
-Write-Host "Hello from ps script!"
+param (
+    [string]$name
+)
+
+Write-Host "Hello $name"
