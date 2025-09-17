@@ -14,5 +14,5 @@ jobs:
         run: ./.github/workflows/greet.ps1 -name "Alice"
 
       - name: Print output
-        run: "Greeting is ${{ github.steps.create-greeting.outputs.greeting }}"
+        run: Write-Output "Greeting is ${{ github.steps.create-greeting.outputs.greeting }}"
                 
