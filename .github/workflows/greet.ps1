@@ -2,7 +2,7 @@ param (
     [string]$name
 )
 
-Write-Host "Hello $name"
+Write-Output "Hello $name"
 
 # Print debug info
 Write-Output "::debug::Triggered by GitHub event: $env:GITHUB_EVENT_NAME"
