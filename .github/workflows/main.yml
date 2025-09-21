@@ -6,12 +6,7 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-    
-      - uses: ./.github/actions/greet
-        name: greet
-        id: greet
-
-      - name: print greeting
-        run: echo "greeting is ${{ steps.greet.outputs.greeting }}"
-                
+      - run: az bicep version
+        name: az bicep version
+      - run: bicep version
+        name: bicep version
