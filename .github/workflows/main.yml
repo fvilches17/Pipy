@@ -6,7 +6,8 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - run: az bicep version
-        name: az bicep version
-      - run: bicep version
-        name: bicep version
+      - run: az bicep --help
+        name: az bicep help
+      
+      - run: bicep --help
+        name: bicep help
