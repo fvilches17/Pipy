@@ -13,3 +13,4 @@ jobs:
 
       - name: printy
         run: Write-Output "The value of foo is ${{ steps.outy.outputs.foo }}"
+        shell: pwsh
