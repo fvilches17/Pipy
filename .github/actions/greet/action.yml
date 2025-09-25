@@ -1,5 +1,9 @@
 name: Greet
 description: Greet
+inputs:
+    foo:
+        description: test
+        required: false
 outputs:
     greeting:
         value: ${{ steps.greet.outputs.greeting }}
@@ -12,5 +16,7 @@ runs:
           shell: pwsh
           run: |
             $eventName = "${{ github.event_name }}"
+            Write-Host "Foo: ${{ inputs.foo }}"
             Write-Output "event name: $eventName"
             echo "greeting=sup frankie" >> $env:GITHUB_OUTPUT
+
