@@ -6,11 +6,4 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: outy
-        id: outy
-        shell: pwsh
-        run: Write-Output "foo=bar" >> $env:GITHUB_OUTPUT
-
-      - name: printy
-        run: Write-Output "The value of foo is ${{ steps.outy.outputs.foo }}"
-        shell: pwsh
+      - uses: ././github/actions/greet
