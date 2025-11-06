@@ -6,9 +6,13 @@ jobs:
   check-changes:
     runs-on: ubuntu-latest
     outputs:
-      infra-changed: true
+      infra-changed: ${{ steps.filter.outputs.infra }}
     steps:
       - run: dotnet run
+
+      - name: Check for infrastructure changes
+        id: filter
+        run: echo "infra=true" >> $GITHUB_OUTPUT
 
   validate:
     runs-on: ubuntu-latest
@@ -20,7 +24,7 @@ jobs:
   validation-summary:
     name: 'PR Infrastructure Validation'
     runs-on: ubuntu-latest
-    needs: [check-changes, validate]
+    needs: [validate]
     if: always()
     steps:
       - name: Check validation results
