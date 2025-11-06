@@ -3,7 +3,36 @@ on:
   workflow_dispatch:
 
 jobs:
-  run:
+  check-changes:
     runs-on: ubuntu-latest
+    outputs:
+      infra-changed: true
     steps:
-      - run: az --version
+      - run: dotnet run
+
+  validate:
+    runs-on: ubuntu-latest
+    needs: check-changes
+    if: needs.check-changes.outputs.infra-changed == 'true'
+    steps:
+      - run: dotnet --version
+
+  validation-summary:
+    name: 'PR Infrastructure Validation'
+    runs-on: ubuntu-latest
+    needs: [check-changes, validate]
+    if: always()
+    steps:
+      - name: Check validation results
+        run: |
+          # If infrastructure files were changed, validation must succeed
+          # If infrastructure files were not changed, we pass automatically
+          if [ "${{ needs.check-changes.outputs.infra-changed }}" == "true" ]; then
+            if [ "${{ needs.validate.result }}" != "success" ]; then
+              echo "❌ Infrastructure validation failed"
+              exit 1
+            fi
+            echo "✅ Infrastructure validation passed"
+          else
+            echo "✅ No infrastructure changes detected - validation skipped"
+          fi
