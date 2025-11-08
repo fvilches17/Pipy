@@ -3,40 +3,22 @@ on:
   workflow_dispatch:
 
 jobs:
-  check-changes:
-    runs-on: ubuntu-latest
+  job-a:
     outputs:
-      infra-changed: ${{ steps.filter.outputs.infra }}
-    steps:
-      - run: dotnet run
-
-      - name: Check for infrastructure changes
-        id: filter
-        run: echo "infra=true" >> $GITHUB_OUTPUT
-
-  validate:
+      run-workflow: ${{ steps.set-pr-validation-vars.outputs.skip-pr-validation == 'False' && steps.paths-filter.outputs.paths == 'true' }}
     runs-on: ubuntu-latest
-    needs: check-changes
-    if: needs.check-changes.outputs.infra-changed == 'true'
     steps:
-      - run: dotnet --version
-
-  validation-summary:
-    name: 'PR Infrastructure Validation'
+      - name: skip pr validation
+        id: set-pr-validation-vars
+        run: echo "skip-pr-validation=False" >> "$GITHUB_OUTPUT"
+    
+      - name: paths filter
+        id: paths-filter
+        run: echo "paths=true" >> "$GITHUB_OUTPUT"
+  job-b:
     runs-on: ubuntu-latest
-    needs: [validate]
-    if: always()
+    needs: job-a
     steps:
-      - name: Check validation results
-        run: |
-          # If infrastructure files were changed, validation must succeed
-          # If infrastructure files were not changed, we pass automatically
-          if [ "${{ needs.check-changes.outputs.infra-changed }}" == "true" ]; then
-            if [ "${{ needs.validate.result }}" != "success" ]; then
-              echo "❌ Infrastructure validation failed"
-              exit 1
-            fi
-            echo "✅ Infrastructure validation passed"
-          else
-            echo "✅ No infrastructure changes detected - validation skipped"
-          fi
+      - name: Print JobA outputs
+        run: echo "Run workflow evaluated to ${{ needs.check-run-conditions.outputs.run-workflow }}"
+    
