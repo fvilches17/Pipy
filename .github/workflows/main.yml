@@ -14,7 +14,7 @@ jobs:
     
       - name: paths filter
         id: paths-filter
-        run: echo "paths=true" >> "$GITHUB_OUTPUT"
+        run: echo "paths=false" >> "$GITHUB_OUTPUT"
   job-b:
     runs-on: ubuntu-latest
     needs: job-a
