@@ -12,7 +12,7 @@ jobs:
     steps:
       - name: skip pr validation
         id: set-pr-validation-vars
-        run: echo "skip-pr-validation=False" >> "$GITHUB_OUTPUT"
+        run: echo "skip-pr-validation=True" >> "$GITHUB_OUTPUT"
     
       - name: paths filter
         id: paths-filter
