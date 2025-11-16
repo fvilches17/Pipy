@@ -4,27 +4,7 @@ on:
 
 jobs:
   job-a:
-    outputs:
-      skip-pr-validation: ${{ steps.set-pr-validation-vars.outputs.skip-pr-validation }}
-      paths-filter: ${{ steps.paths-filter.outputs.paths == 'true' }}
-      run-workflow: ${{ steps.set-pr-validation-vars.outputs.skip-pr-validation == 'False' && steps.paths-filter.outputs.paths == 'true' }}
     runs-on: ubuntu-latest
     steps:
-      - name: skip pr validation
-        id: set-pr-validation-vars
-        run: echo "skip-pr-validation=False" >> "$GITHUB_OUTPUT"
-    
-      - name: paths filter
-        id: paths-filter
-        run: echo "paths=false" >> "$GITHUB_OUTPUT"
-  job-b:
-    runs-on: ubuntu-latest
-    needs: job-a
-    if: needs.job-a.outputs.run-workflow == 'true'
-    steps:
-      - name: Print JobA outputs
-        run: |
-          echo "Skip pr validation evaluated to ${{ needs.job-a.outputs.run-workflow }}"
-          echo "Paths filter evaluated to ${{ needs.job-a.outputs.run-workflow }}"
-          echo "Run workflow evaluated to ${{ needs.job-a.outputs.run-workflow }}"
-    
+      - name: Status
+        run: echo "Status is ${{ github.event.pull_request.draft }}"
