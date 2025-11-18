@@ -10,7 +10,8 @@ jobs:
         version: [10, 12]
     steps:
       - run: echo "${{ matrix.version }}"
-      - run: dotnet --version
+      - run: dotnet run
+        if: true
 
   report:
     runs-on: ubuntu-latest
