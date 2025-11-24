@@ -39,5 +39,5 @@ jobs:
               - '!Apps/**'
               - '!GlobalSearch/**'
             global-search:
-              - GlobalSearch/**
-              - '!**/*.md'
+              - 'GlobalSearch/**'
+              - '!GlobalSearch/**/*.txt'
