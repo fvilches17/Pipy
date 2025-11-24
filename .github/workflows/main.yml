@@ -40,3 +40,4 @@ jobs:
               - '!GlobalSearch/**'
             global-search:
               - GlobalSearch/**
+              - '!**/*.md'
