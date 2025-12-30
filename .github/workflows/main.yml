@@ -6,7 +6,7 @@ on:
 jobs:
   check-run-condition:
     runs-on: ubuntu-latest
-    if: false
+    # if: false
     steps:
       - run: echo hello
 
