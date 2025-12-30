@@ -37,9 +37,7 @@ jobs:
 
   consume-artifacts:
     runs-on: ubuntu-latest
-    needs:
-    - define-matrix
-    - produce-artifacts
+    needs: produce-artifacts
     strategy:
       matrix:
         color: ${{ fromJSON(needs.define-matrix.outputs.colors) }}
