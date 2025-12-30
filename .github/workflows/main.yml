@@ -37,5 +37,5 @@ jobs:
       - name: Produce Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.color }}
+          name: ${{ matrix.color }}/foo/bar/baz.csproj
           path: color
