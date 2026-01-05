@@ -8,6 +8,6 @@ jobs:
     runs-on: ubuntu-latest
     # if: false
     steps:
-      - run: echo hello
+      - run: dotnet run
       - run: echo hello again
         if: ${{ !cancelled() && 'a' == 'a' }}
