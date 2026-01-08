@@ -13,10 +13,6 @@ on:
           - integration
           - all
         required: true
-      environment:
-        description: 'Deployment target'
-        type: environment
-        required: true
       build-number:
         description: 'Custom build number'
         type: number
@@ -35,17 +31,9 @@ jobs:
         run: |
           echo "Run tests: ${{ inputs.run-tests }}"
           echo "Test type: ${{ inputs.test-type }}"
-          echo "Environment: ${{ inputs.environment }}"
           echo "Build number: ${{ inputs.build-number }}"
           echo "Message: ${{ inputs.message }}"
-
 
       - name: Run tests (if selected)
         if: ${{ inputs.run-tests }}
         run: echo "Running tests..."
-
-
-      # Uncomment to deploy based on the selected environment
-      # - name: Deploy to ${{ inputs.environment }}
-      #   environment: ${{ inputs.environment }}
-      #   run: echo "Deploying to ${{ inputs.environment }}"
