@@ -19,6 +19,7 @@ jobs:
         env:
           # For scheduled runs, dry_run defaults to false (actually delete)
           # For manual runs, dry_run defaults to true (dry run)
-          DRY_RUN: ${{ github.event_name == 'push' && 'false' || github.event.inputs.dry_run || 'true' }}
+          DRY_RUN: ${{ github.event_name == 'push' && 'false' || github.event.inputs.dry-run || 'true' }}
         run: |
-          Write-Host "Dry run: $env:DRY_RUN"
+          Write-Host "Dry run (env): $env:DRY_RUN"
+          Write-Host "Dry run (param): ${{ inputs.dry-run }}"
