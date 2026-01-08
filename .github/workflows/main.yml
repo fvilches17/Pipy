@@ -5,12 +5,14 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-and-deploy:
+  run:
     runs-on: ubuntu-latest
     steps:
       - name: Print workflow inputs
         run: echo "Build number ${{ inputs.build-number }}"
 
       - name: Print event
+        shell: pwsh
         run: |
-          echo "Event: ${{ github.event_name }}"
+          $isManualTestRun = $env:GITHUB_EVENT_NAME -eq "workflow_dispatch"
+          Write-Host "Manual test run: $isManualTestRun"
