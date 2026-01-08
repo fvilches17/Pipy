@@ -5,6 +5,7 @@ on:
         description: 'Custom build number'
         type: number
         required: false
+        default: 5
 
 jobs:
   build-and-deploy:
