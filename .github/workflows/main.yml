@@ -1,39 +1,14 @@
 on:
   workflow_dispatch:
     inputs:
-      run-tests:
-        description: 'Run unit tests'
-        required: false
-        type: boolean
-      test-type:
-        description: 'Type of tests to run'
-        type: choice
-        options:
-          - unit
-          - integration
-          - all
-        required: true
       build-number:
         description: 'Custom build number'
         type: number
         required: false
-      message:
-        description: 'Additional message'
-        type: string
-        required: false
-
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Print workflow inputs
-        run: |
-          echo "Run tests: ${{ inputs.run-tests }}"
-          echo "Test type: ${{ inputs.test-type }}"
-          echo "Build number: ${{ inputs.build-number }}"
-          echo "Message: ${{ inputs.message }}"
-
-      - name: Run tests (if selected)
-        if: ${{ inputs.run-tests }}
-        run: echo "Running tests..."
+        run: echo "Build number: ${{ inputs.build-number }}"
