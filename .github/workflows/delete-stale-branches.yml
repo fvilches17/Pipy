@@ -1,5 +1,3 @@
-name: Delete Stale Branches
-
 on:
   schedule:
     # Runs every Sunday at 2pm UTC (14:00)
