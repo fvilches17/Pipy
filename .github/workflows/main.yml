@@ -3,13 +3,19 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      num:
+        type: number
+        required: false
+        description: Lucky num
+        default: 17
 
 jobs:
   run:
     runs-on: ubuntu-latest
     steps:
       - name: Print workflow inputs
-        run: echo "Build number ${{ inputs.build-number }}"
+        run: echo "My nume is ${{ inputs.num }}"
 
       - name: Print event
         shell: pwsh
