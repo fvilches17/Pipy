@@ -11,4 +11,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Print workflow inputs
-        run: echo "Build number: ${{ inputs.build-number }}"
+        run: echo "Build number ${{ inputs.build-number }}"
