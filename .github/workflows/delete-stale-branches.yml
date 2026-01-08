@@ -1,20 +1,20 @@
 on:
-  # schedule:
-  #   # Runs every Sunday at 2pm UTC (14:00)
-  #   - cron: '0 14 * * 0'
-  
+  schedule:
+    # Runs every Sunday at 2pm UTC (14:00)
+    - cron: '0 14 * * 0'
+
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Dry run mode (only list branches without deleting)'
+        description: Dry run mode (only list branches without deleting)
         required: false
         type: boolean
         default: true
       staleness_days:
-        description: 'Number of days before a branch is considered stale'
+        description: Number of days before a branch is considered stale
         required: false
-        type: string
-        default: '180'
+        type: number
+        default: 180
 
 permissions:
   contents: write
@@ -23,8 +23,7 @@ jobs:
   delete-stale-branches:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0 # Fetch all history and branches
 
@@ -35,10 +34,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           Write-Host "Fetching protected branches..."
-          
+
           # Get all branch protection rules
           $protectedBranches = @()
-          
+
           try {
             # Use GitHub CLI to get branch protection rules
             $rules = gh api repos/${{ github.repository }}/branches --paginate --jq '.[] | select(.protected == true) | .name'
@@ -56,7 +55,7 @@ jobs:
             Write-Warning "Error fetching protected branches: $_"
             Write-Host "Continuing with empty protected branches list..."
           }
-          
+
           # Convert to JSON array and output
           $protectedBranchesJson = $protectedBranches | ConvertTo-Json -Compress -AsArray
           "protected_branches=$protectedBranchesJson" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
@@ -64,44 +63,42 @@ jobs:
       - name: Find and delete stale branches
         shell: pwsh
         env:
-          # For scheduled runs, dry_run defaults to false (actually delete)
-          # For manual runs, dry_run defaults to true (dry run)
-          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || github.event.inputs.dry_run || 'true' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
           STALENESS_DAYS: ${{ github.event.inputs.staleness_days || '180' }}
         run: |
           $dryRun = $env:DRY_RUN -eq 'true'
           $stalenessDays = [int]$env:STALENESS_DAYS
           $protectedBranches = '${{ steps.get-protected-branches.outputs.protected_branches }}' | ConvertFrom-Json
-          
+
           Write-Host "=== Configuration ==="
           Write-Host "Dry Run: $dryRun"
           Write-Host "Staleness Threshold: $stalenessDays days"
           Write-Host "Protected Branches: $($protectedBranches.Count)"
           Write-Host ""
-          
+
           # Get current date
           $currentDate = Get-Date
           $cutoffDate = $currentDate.AddDays(-$stalenessDays)
-          
+
           Write-Host "Current Date: $($currentDate.ToString('yyyy-MM-dd'))"
           Write-Host "Cutoff Date: $($cutoffDate.ToString('yyyy-MM-dd'))"
           Write-Host ""
-          
+
           # Get all remote branches
           Write-Host "=== Fetching all remote branches ==="
           git fetch --all --prune
           $allBranches = git branch -r --format='%(refname:short)' | Where-Object { $_ -notmatch 'HEAD' }
-          
+
           Write-Host "Total remote branches: $($allBranches.Count)"
           Write-Host ""
-          
+
           # Lists to track branches
           $staleBranches = @()
           $protectedStaleBranches = @()
           $recentBranches = @()
-          
+
           Write-Host "=== Analyzing branches ==="
-          
+
           foreach ($branch in $allBranches) {
             # Skip if not an origin branch
             if ($branch -notmatch '^origin/') {
@@ -165,20 +162,20 @@ jobs:
               $recentBranches += $branchName
             }
           }
-          
+
           Write-Host ""
           Write-Host "=== Summary ==="
           Write-Host "Recent branches (not stale): $($recentBranches.Count)"
           Write-Host "Stale branches (to delete): $($staleBranches.Count)"
           Write-Host "Protected stale branches (skipped): $($protectedStaleBranches.Count)"
           Write-Host ""
-          
+
           # Generate workflow summary
           $summary = "# Stale Branch Deletion Report`n`n"
           $summary += "**Run Date:** $($currentDate.ToString('yyyy-MM-dd HH:mm:ss')) UTC`n"
           $summary += "**Mode:** $(if ($dryRun) { '🔍 Dry Run' } else { '🗑️ Delete' })`n"
           $summary += "**Staleness Threshold:** $stalenessDays days`n`n"
-          
+
           $summary += "## 📊 Statistics`n`n"
           $summary += "| Category | Count |`n"
           $summary += "| :--- | ---: |`n"
@@ -186,7 +183,7 @@ jobs:
           $summary += "| Recent branches | $($recentBranches.Count) |`n"
           $summary += "| Stale branches | $($staleBranches.Count) |`n"
           $summary += "| Protected stale branches | $($protectedStaleBranches.Count) |`n`n"
-          
+
           if ($staleBranches.Count -gt 0) {
             $summary += "## 🗑️ Stale Branches $(if ($dryRun) { '(Would Be Deleted)' } else { 'Deleted' })`n`n"
             $summary += "| Branch | Last Commit | Days Old |`n"
@@ -196,7 +193,7 @@ jobs:
             }
             $summary += "`n"
           }
-          
+
           if ($protectedStaleBranches.Count -gt 0) {
             $summary += "## ⚠️ Protected Stale Branches (Skipped)`n`n"
             $summary += "| Branch | Last Commit | Days Old |`n"
@@ -206,9 +203,9 @@ jobs:
             }
             $summary += "`n"
           }
-          
+
           $summary | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
-          
+
           # Delete stale branches if not in dry run mode
           if (-not $dryRun -and $staleBranches.Count -gt 0) {
             Write-Host "=== Deleting stale branches ==="
