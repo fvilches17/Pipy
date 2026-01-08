@@ -4,21 +4,21 @@ on:
       - main
   workflow_dispatch:
     inputs:
-      num:
-        type: number
+      dry-run:
+        type: boolean
         required: false
-        description: Lucky num
-        default: 17
+        description: Dry run
+        default: true
 
 jobs:
   run:
     runs-on: ubuntu-latest
     steps:
       - name: Print workflow inputs
-        run: echo "My num is ${{ inputs.num }}"
-
-      - name: Print event
         shell: pwsh
+        env:
+          # For scheduled runs, dry_run defaults to false (actually delete)
+          # For manual runs, dry_run defaults to true (dry run)
+          DRY_RUN: ${{ github.event_name == 'push' && 'false' || github.event.inputs.dry_run || 'true' }}
         run: |
-          $isManualTestRun = $env:GITHUB_EVENT_NAME -eq "workflow_dispatch"
-          Write-Host "Manual test run: $isManualTestRun"
+          Write-Host "Dry run: $env:DRY_RUN"
