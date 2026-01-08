@@ -8,7 +8,7 @@ on:
         type: number
         required: false
         description: Lucky num
-        default: '17'
+        default: 17
 
 jobs:
   run:
