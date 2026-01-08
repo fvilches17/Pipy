@@ -1,11 +1,8 @@
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
-    inputs:
-      build-number:
-        description: 'Custom build number'
-        type: number
-        required: false
-        default: 5
 
 jobs:
   build-and-deploy:
@@ -13,3 +10,7 @@ jobs:
     steps:
       - name: Print workflow inputs
         run: echo "Build number ${{ inputs.build-number }}"
+
+      - name: Print event
+        run: |
+          echo "Event: ${{ github.event_name }}"
