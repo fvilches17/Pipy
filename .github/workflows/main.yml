@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Print workflow inputs
-        run: echo "My nume is ${{ inputs.num }}"
+        run: echo "My num is ${{ inputs.num }}"
 
       - name: Print event
         shell: pwsh
