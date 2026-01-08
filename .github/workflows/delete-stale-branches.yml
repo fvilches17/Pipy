@@ -1,4 +1,8 @@
 on:
+  push:
+    branches: 
+      - main
+      
   schedule:
     # Runs every Sunday at 2pm UTC (14:00)
     - cron: '0 14 * * 0'
@@ -24,10 +28,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0 # Fetch all history and branches
-          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Get protected branches
         id: get-protected-branches
