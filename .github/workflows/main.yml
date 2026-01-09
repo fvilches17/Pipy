@@ -23,8 +23,13 @@ jobs:
         run: |
           Write-Host "Dry run (env): $env:DRY_RUN"
           Write-Host "Dry run (param): ${{ inputs.dry-run }}"
-          $rules = gh api repos/${{ github.repository }}/branches --paginate --jq '.[] | select(.protected == true and .protection.allow_deletions.enabled == false) | .name'
-          if ($rules) {
+          $protectedBranches = @()
+          
+          try {
+            # Use GitHub CLI to get branch protection rules
+            $rules = gh api repos/${{ github.repository }}/branches --paginate --jq '.[] | select(.protected == true and .protection.allow_deletions.enabled == false) | .name'
+            
+            if ($rules) {
               $protectedBranches = $rules -split "`n" | Where-Object { $_ -ne "" }
               Write-Host "Protected branches found: $($protectedBranches.Count)"
               foreach ($branch in $protectedBranches) {
