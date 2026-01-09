@@ -4,11 +4,6 @@ on:
   schedule:
     # Runs every Sunday at 2pm UTC (14:00)
     - cron: '0 14 * * 0'
-  
-  # TODO: Remove the push trigger after testing is complete
-  push:
-    branches:
-      - franciscov/pocs-01
 
   workflow_dispatch:
     inputs:
@@ -36,39 +31,6 @@ jobs:
           fetch-depth: 0 # Fetch all history and branches
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Get protected branches
-        id: get-protected-branches
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          Write-Host "Fetching protected branches..."
-          
-          # Get all branch protection rules
-          $protectedBranches = @()
-          
-          try {
-            # Use GitHub CLI to get branch protection rules
-            $rules = gh api repos/${{ github.repository }}/branches --paginate --jq '.[] | select(.protected == true) | .name'
-            
-            if ($rules) {
-              $protectedBranches = $rules -split "`n" | Where-Object { $_ -ne "" }
-              Write-Host "Protected branches found: $($protectedBranches.Count)"
-              foreach ($branch in $protectedBranches) {
-                Write-Host "  - $branch"
-              }
-            } else {
-              Write-Host "No protected branches found"
-            }
-          } catch {
-            Write-Error "Error fetching protected branches: $_"
-            exit 1
-          }
-          
-          # Convert to JSON array and output
-          $protectedBranchesJson = $protectedBranches | ConvertTo-Json -Compress -AsArray
-          "protected_branches=$protectedBranchesJson" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-
       - name: Find and delete stale branches
         shell: pwsh
         env:
@@ -79,7 +41,7 @@ jobs:
         run: |
           $dryRun = $env:DRY_RUN -eq 'true'
           $stalenessDays = [int]$env:STALENESS_DAYS
-          $protectedBranches = '${{ steps.get-protected-branches.outputs.protected_branches }}' | ConvertFrom-Json
+          $protectedBranches = @("main")
           
           Write-Host "=== Configuration ==="
           Write-Host "Dry Run: $dryRun"
@@ -118,12 +80,6 @@ jobs:
             
             # Extract branch name without 'origin/' prefix
             $branchName = $branch -replace '^origin/', ''
-            
-            # Skip well-known protected branches
-            if ($branchName -in @('main', 'develop', 'master')) {
-              Write-Host "Skipping well-known protected branch: $branchName"
-              continue
-            }
             
             # Get last commit date for the branch
             $lastCommitDateStr = git log -1 --format=%ci "$branch" 2>$null
