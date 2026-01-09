@@ -2,8 +2,8 @@ name: Delete Stale Branches
 
 on:
   schedule:
-    # Runs every Sunday at 2pm UTC (14:00)
-    - cron: '0 14 * * 0'
+    # Runs every 5 min
+    - cron: '*/5 * * * *'
 
   workflow_dispatch:
     inputs:
