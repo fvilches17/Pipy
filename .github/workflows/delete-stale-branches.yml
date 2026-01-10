@@ -37,7 +37,7 @@ jobs:
           # For scheduled runs, dry-run defaults to false (actually delete)
           # For manual runs, dry-run defaults to true (dry run)
           DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || github.event.inputs.dry-run || 'true' }}
-          STALENESS_DAYS: ${{ github.event.inputs.staleness-days || '180' }}
+          STALENESS_DAYS: ${{ github.event.inputs.staleness-days || '0' }}
         run: |
           $dryRun = $env:DRY_RUN -eq 'true'
           $stalenessDays = [int]$env:STALENESS_DAYS
