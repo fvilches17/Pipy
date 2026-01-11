@@ -1,3 +1,5 @@
+name: Delete Stale Bracnhes (v2)
+
 on:
   workflow_dispatch:
     inputs:
