@@ -1,6 +1,6 @@
 name: Delete Stale Branches (v1)
 
-# on:
+on:
 #   schedule:
 #     # Runs every 5 min
 #     - cron: '*/5 * * * *'
