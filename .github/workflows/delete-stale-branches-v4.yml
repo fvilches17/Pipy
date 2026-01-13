@@ -1,0 +1,40 @@
+name: Delete stale branches
+
+on:
+  workflow_dispatch:
+    inputs:
+      dryRun:
+        description: 'Dry run mode (true = simulate, false = actually delete)'
+        required: false
+        default: false
+        type: boolean
+      stalenessDays:
+        description: 'Number of days of inactivity before a branch is considered stale'
+        required: false
+        default: 180
+        type: number
+  schedule:
+    # Runs every Sunday at 2pm UTC (14:00)
+    - cron: '0 14 * * 0'
+
+jobs:
+  delete-stale-branches:
+    name: Delete stale branches
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # Required to delete branches
+    
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0  # Fetch all history for all branches
+      
+      - name: Run delete stale branches script
+        shell: pwsh
+        env:
+          DRY_RUN: ${{ inputs.dryRun || 'false' }}
+          STALENESS_DAYS: ${{ inputs.stalenessDays || '180' }}
+        run: |
+          $DryRunBool = [System.Convert]::ToBoolean($env:DRY_RUN)
+          $StalenessDaysInt = [int]$env:STALENESS_DAYS
+          ./.github/scripts/delete-stale-branches.ps1 -DryRun $DryRunBool -StalenessDays $StalenessDaysInt
