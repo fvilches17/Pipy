@@ -103,6 +103,7 @@ foreach ($BranchInfo in $AllBranches) {
         
     if ($DryRun) {
       Write-Output "Would delete (stale): $BranchName (last commit: $CommitDate)"
+      $Stats.DeletedBranches++
       $DeletedBranchNames += $BranchName
     }
     else {
@@ -171,11 +172,11 @@ $( if ($SkippedBranchNames.Count -gt 0) {
     "_No branches skipped_" 
 })
 
-### Deleted Branches
+### $(if ($DryRun) { "Branches That Would Be Deleted (Dry Run)" } else { "Deleted Branches" })
 $( if ($DeletedBranchNames.Count -gt 0) { 
     ($DeletedBranchNames | ForEach-Object { "- ``$_``" }) -join "`n"
 } else { 
-    "_No branches deleted_" 
+    $(if ($DryRun) { "_No branches would be deleted (dry run)_" } else { "_No branches deleted_" })
 })
 
 ### Undeletable Branches
