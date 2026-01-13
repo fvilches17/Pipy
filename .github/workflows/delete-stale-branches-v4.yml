@@ -1,4 +1,4 @@
-name: Delete stale branches
+name: Delete stale branches v4
 
 on:
   workflow_dispatch:
