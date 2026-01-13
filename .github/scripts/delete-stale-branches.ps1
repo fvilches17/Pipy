@@ -56,8 +56,8 @@ if ($LASTEXITCODE -ne 0) {
   Write-Warning "Git fetch encountered issues: $FetchOutput"
 }
 
-# Get all remote branches (excluding HEAD)
-$AllBranches = git branch -r --format='%(refname:short)|%(committerdate:iso8601)' | Where-Object { $_ -notmatch '/HEAD' }
+# Get all remote branches (excluding HEAD and origin itself)
+$AllBranches = git branch -r --format='%(refname:short)|%(committerdate:iso8601)' | Where-Object { $_ -notmatch '/HEAD' -and $_ -notmatch '^origin\|' }
 
 Write-Output "Processing branches..."
 Write-Output ""
@@ -119,7 +119,7 @@ foreach ($BranchInfo in $AllBranches) {
       else {
         $Stats.UndeletableBranches++
         $UndeletableBranchNames += $BranchName
-        Write-Warning "Failed to delete (protected or restricted): $BranchName"
+        Write-Warning "Failed to delete: $BranchName"
         Write-Warning "Git error: $DeleteResult"
       }
     }
@@ -138,7 +138,7 @@ Write-Output "  Total branches: $($Stats.TotalBranches)"
 Write-Output "  Stale branches (older than $StalenessDays days): $($Stats.StaleBranches)"
 Write-Output "  Branches deleted: $($Stats.DeletedBranches)"
 Write-Output "  Branches skipped (well-known): $($Stats.SkippedBranches)"
-Write-Output "  Branches undeletable (protected): $($Stats.UndeletableBranches)"
+Write-Output "  Branches undeletable: $($Stats.UndeletableBranches)"
 Write-Output ""
 
 # Generate GitHub Actions summary - Statistics
@@ -160,7 +160,7 @@ if ($env:GITHUB_STEP_SUMMARY) {
 | Stale branches (older than $StalenessDays days) | $($Stats.StaleBranches) |
 | Branches deleted | $($Stats.DeletedBranches) |
 | Branches skipped (well-known) | $($Stats.SkippedBranches) |
-| Branches undeletable (protected) | $($Stats.UndeletableBranches) |
+| Branches undeletable | $($Stats.UndeletableBranches) |
 
 ## Branch Lists
 
@@ -178,7 +178,7 @@ $( if ($DeletedBranchNames.Count -gt 0) {
     "_No branches deleted_" 
 })
 
-### Undeletable Branches (Protected/Restricted)
+### Undeletable Branches
 $( if ($UndeletableBranchNames.Count -gt 0) { 
     ($UndeletableBranchNames | ForEach-Object { "- ``$_``" }) -join "`n"
 } else { 
