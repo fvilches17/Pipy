@@ -146,6 +146,12 @@ if ($env:GITHUB_STEP_SUMMARY) {
   $SummaryContent = @"
 # Branch Deletion Summary
 
+## Inputs
+
+**Dry Run Mode:** $DryRun  
+**Staleness Threshold:** $StalenessDays days  
+**Threshold Date:** $ThresholdDate
+
 ## Statistics
 
 | Metric | Count |
@@ -178,11 +184,6 @@ $( if ($UndeletableBranchNames.Count -gt 0) {
 } else { 
     "_No undeletable branches_" 
 })
-
----
-**Dry Run Mode:** $DryRun  
-**Staleness Threshold:** $StalenessDays days  
-**Threshold Date:** $ThresholdDate
 "@
 
   $SummaryContent | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Encoding utf8
