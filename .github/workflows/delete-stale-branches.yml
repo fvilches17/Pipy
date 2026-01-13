@@ -1,9 +1,9 @@
 name: Delete Stale Branches (v1)
 
 on:
-  schedule:
-    # Runs every 10 min
-    - cron: "*/10 * * * *"
+  # schedule:
+  #   # Runs every 10 min
+  #   - cron: "*/10 * * * *"
 
   workflow_dispatch:
     inputs:
