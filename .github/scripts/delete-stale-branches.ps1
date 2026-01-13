@@ -159,7 +159,7 @@ if ($env:GITHUB_STEP_SUMMARY) {
 |--------|-------|
 | Total branches | $($Stats.TotalBranches) |
 | Stale branches (older than $StalenessDays days) | $($Stats.StaleBranches) |
-| Branches deleted | $($Stats.DeletedBranches) |
+| $(if ($DryRun) { "Branches deleted (Dry Run)" } else { "Branches deleted" }) | $($Stats.DeletedBranches) |
 | Branches skipped (well-known) | $($Stats.SkippedBranches) |
 | Branches undeletable | $($Stats.UndeletableBranches) |
 
