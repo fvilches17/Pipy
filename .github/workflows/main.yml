@@ -6,6 +6,6 @@ on:
 
 jobs:
   run:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "Hello, World!"
+    uses: ./.github/workflows/hello.reusable.yml
+    with:
+      greeting: 'Frankie'

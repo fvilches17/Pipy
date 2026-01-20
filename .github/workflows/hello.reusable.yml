@@ -1,12 +1,12 @@
 name: Hello
 
 on:
-  workflow_dispatch:
+  workflow_call:
     inputs:
       greeting:
-        required: true
         type: string
         description: Greeting to use
+        required: true
 
 jobs:
   say-hello:
