@@ -9,3 +9,4 @@ jobs:
     uses: fvilches17/PipelinesWithDotNet10/.github/workflows/greet.yml@main
     with:
       name: 'You fantastic beast'
+      lucky-num: 77
