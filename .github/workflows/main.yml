@@ -16,5 +16,5 @@ jobs:
     uses: fvilches17/PipelinesWithDotNet10/.github/workflows/greet.yml@main
     with:
       name: ${{ inputs.name }}
-      lucky-num: 11
+      lucky-num: ${{ fromJson(inputs.lucky-num) }}
       dry-run: ${{ inputs.dry-run }}
