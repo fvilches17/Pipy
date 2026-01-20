@@ -1,0 +1,18 @@
+name: Hello
+
+on:
+  workflow_dispatch:
+    inputs:
+      greeting:
+        required: true
+        type: string
+        description: Greeting to use
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say Hello
+        shell: pwsh
+        run: |
+          ./.github/scripts/greet.ps1 -Name "${{ github.event.inputs.greeting }}"
