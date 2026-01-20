@@ -8,4 +8,4 @@ jobs:
   run:
     uses: fvilches17/PipelinesWithDotNet10/.github/workflows/greet.yml@main
     with:
-      name: 'Frankie'
+      name: 'You fantastic beast'
