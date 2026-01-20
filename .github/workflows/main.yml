@@ -1,13 +1,20 @@
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
+    inputs:
+      name:
+        type: string
+        required: true
+      lucky-num:
+        type: number
+        required: true
+      dry-run:
+        type: boolean
+        required: true
 
 jobs:
   run:
     uses: fvilches17/PipelinesWithDotNet10/.github/workflows/greet.yml@main
     with:
-      name: 'You fantastic beast'
-      lucky-num: 77
-      dry-run: false
+      name: ${{ inputs.name }}
+      lucky-num: ${{ inputs.lucky-num }}
+      dry-run: ${{ inputs.dry-run }}
