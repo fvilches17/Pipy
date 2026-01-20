@@ -1,3 +1,45 @@
 {
-    "editor.formatOnSave": true
+  "editor.formatOnSave": true,
+  "files.associations": {
+    "appsettings*.json": "jsonc",
+    "CODEOWNERS": "plaintext"
+  },
+  // Red Hat YAML extension settings
+  "yaml.format.singleQuote": true,
+  "yaml.schemas": {
+    // Ensure redhat.vscode-yaml extension doesn't associate schemas to GitHub Actions workflow files.
+    // The github.vscode-github-actions extensions already provides intellisense and autocompletion.
+    // This avoids duplicate autocompletion suggestions in the editor.
+    ".vscode/.empty-schema.json": ".github/workflows/*.{yml,yaml}"
+  },
+  "[github-actions-workflow]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.tabSize": 2, // This is the default value in the GitHub.com workflow editor.
+    "prettier.singleQuote": true
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  // .github/copilot-instructions.md & .github/instructions/**/NAME.instructions.md files
+  "[instructions]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "prettier.embeddedLanguageFormatting": "off"
+  },
+  "[powershell]": {
+    "editor.defaultFormatter": "ms-vscode.powershell"
+  },
+  // .github/prompts/**/NAME.prompt.md files
+  "[prompt]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "prettier.embeddedLanguageFormatting": "off"
+  },
+  "[yaml]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml",
+    "editor.tabSize": 2 // This is the default value in the GitHub.com workflow editor.
+  }
 }
