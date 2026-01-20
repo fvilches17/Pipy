@@ -12,6 +12,8 @@ jobs:
   say-hello:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v6
+
       - name: Say Hello
         shell: pwsh
         run: |
