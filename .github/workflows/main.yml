@@ -18,3 +18,4 @@ jobs:
       name: ${{ inputs.name }}
       lucky-num: ${{ fromJson(inputs.lucky-num) }}
       dry-run: ${{ inputs.dry-run }}
+      additional-skip-patterns: "^foo$,'^bar/"
