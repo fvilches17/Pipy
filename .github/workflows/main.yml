@@ -10,4 +10,4 @@ jobs:
     with:
       name: 'You fantastic beast'
       lucky-num: 77
-      dry-run: true
+      dry-run: false
