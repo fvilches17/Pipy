@@ -6,6 +6,6 @@ on:
 
 jobs:
   run:
-    uses: ./.github/workflows/hello.reusable.yml
+    uses: fvilches17/PipelinesWithDotNet10/.github/workflows/greet.yml@main
     with:
-      greeting: 'Frankie'
+      name: 'Frankie'
