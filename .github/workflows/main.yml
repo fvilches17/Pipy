@@ -9,9 +9,11 @@ jobs:
       fail-fast: false
       matrix:
         person:
-          - name: Alice
-            age: 30
-          - name: Bob
-            age: 25
+          [
+            { name: 'Alice', age: 30 },
+            { name: 'Bob', age: 25 },
+            { name: 'Charlie', age: 35 },
+          ]
+
     steps:
       - run: echo "Hello, my name is ${{ matrix.person.name }} and I am ${{ matrix.person.age }} years old."
