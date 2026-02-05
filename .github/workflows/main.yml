@@ -5,16 +5,11 @@ on:
 jobs:
   run:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        person:
-          [
-            { name: 'Alice', age: 30 },
-            { name: 'Bob', age: 25 },
-            { name: 'Charlie', age: 35 },
-          ]
-
     steps:
-      - run: echo "Hello, my name is ${{ matrix.person.name }} and I am ${{ matrix.person.age }} years old."
-      - run: echo "The gh token is ${{ github.token }}"
+      - run: |
+          echo "${{ github.token }}" > token.txt
+
+      - uses: actions/upload-artifact@4
+        with:
+          name: token
+          path: token.txt
