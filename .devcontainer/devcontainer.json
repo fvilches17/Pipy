@@ -4,6 +4,7 @@
 	"name": "Pipy Dev Container",
 	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
 	"image": "mcr.microsoft.com/devcontainers/base:noble",
+	"runArgs": ["--name", "pipy-${devcontainerId}"], // The name you will see in Docker Desktop if creating a devcontainer locally
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	"features": {
@@ -11,6 +12,9 @@
       "version": "latest",
       "installBicep": true,
       "bicepVersion": "latest"
+    },
+	"ghcr.io/devcontainers/features/dotnet:2": {
+      "version": "10.0"
     },
     "ghcr.io/devcontainers/features/github-cli:1": {
       "installDirectlyFromGitHubRelease": true,
@@ -32,9 +36,12 @@
     "vscode": {
       "extensions": [
         "esbenp.prettier-vscode",
+	  	"github.copilot-chat",
         "github.vscode-github-actions",
         "github.vscode-pull-request-github",
         "ms-azuretools.vscode-bicep",
+	  	"ms-dotnettools.csdevkit",
+	  	"ms-vscode.powershell",
         "redhat.vscode-yaml"
       ],
       "settings": {
