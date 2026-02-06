@@ -4,12 +4,6 @@ on:
 
 jobs:
   run:
-    runs-on: ubuntu-latest
-    steps:
-      - run: |
-          echo "${{ github.token }}" > token.txt
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: token
-          path: token.txt
+    uses: ./.github/workflows/reusable.hello.yml
+    with:
+      greeting: 'Hello, universe!'
