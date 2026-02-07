@@ -15,7 +15,6 @@ jobs:
         id: filter
         with:
           predicate-quantifier: every
-          list-files: json
           filters: |
             backend:
               - 'backend/**'
