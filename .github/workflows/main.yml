@@ -17,9 +17,7 @@ jobs:
           predicate-quantifier: every
           filters: |
             backend:
-              - '*.editorconfig'
-              - '*.slnx'
-              - 'backend/**'
+              - '{.editorconfig,*.slnx,backend/**}'
               - '!**/*.md'
             frontend:
               - 'frontend/**'
