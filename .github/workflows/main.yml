@@ -1,14 +1,14 @@
 on:
   push:
   workflow_dispatch:
+    inputs:
+      num:
+        type: number
+        default: 42
+        required: true
 
 jobs:
   run:
-    uses: ./.github/workflows/reusable.hello.yml
-    with:
-      greeting: 'Hello, universe!'
-
-  # run:
-  #   uses: fvilches17/Global.Workflows/.github/workflows/hello.yml@main
-  #   with:
-  #     name: 'Plankton'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ inputs.num || 777 }}"
