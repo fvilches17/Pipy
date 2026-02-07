@@ -18,7 +18,6 @@ jobs:
           list-files: json
           filters: |
             backend:
-              - '*.sln'
               - 'backend/**'
               - '!backend/**/*.md'
             frontend:
