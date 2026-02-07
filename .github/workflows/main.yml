@@ -19,7 +19,7 @@ jobs:
           filters: |
             backend:
               - 'backend/**'
-              - '!backend/**/*.md'
+              - '!**/*.md'
             frontend:
               - 'frontend/**'
               - '!frontend/**/*.md'
