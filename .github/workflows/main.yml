@@ -1,14 +1,26 @@
 on:
   push:
   workflow_dispatch:
-    inputs:
-      num:
-        type: number
-        default: 42
-        required: true
 
 jobs:
   run:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
-      - run: echo "${{ inputs.num || 777 }}"
+      - uses: actions/checkout@v6
+
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            backend:
+              - 'backend/**'
+            frontend:
+              - 'frontend/**'
+
+      - name: backend tests
+        if: steps.filter.outputs.backend == 'true'
+        run: echo "Running backend tests..."
+
+      - name: frontend tests
+        if: steps.filter.outputs.frontend == 'true'
+        run: echo "Running frontend tests..."
