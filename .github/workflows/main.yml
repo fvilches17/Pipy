@@ -11,4 +11,4 @@ jobs:
   run:
     uses: fvilches17/Global.Workflows/.github/workflows/hello.yml@main
     with:
-      name: "Patrick Star"
+      name: 'Plankton'
