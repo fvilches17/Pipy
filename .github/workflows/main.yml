@@ -1,5 +1,4 @@
 on:
-  push:
   workflow_dispatch:
   pull_request:
     branches:
@@ -8,22 +7,22 @@ on:
 jobs:
   run:
     runs-on: ubuntu-slim
+    permissions:
+      pull-requests: read
     steps:
-      - uses: actions/checkout@v6
-
       # TODO: predicate-quantifier param only available in this commit, which is not includes in latest version v3.0.2. Update to vNext when available
       - uses: dorny/paths-filter@668c092af3649c4b664c54e4b704aa46782f6f7c
         id: filter
         with:
-          # predicate-quantifier: some
+          predicate-quantifier: every
           list-files: json
           filters: |
             backend:
               - 'backend/**'
-              - '!backend/**/*.md'
+              - '!**/*.md'
             frontend:
               - 'frontend/**'
-              - '!frontend/**/*.md'
+              - '!**/*.md'
 
       - name: backend tests
         if: steps.filter.outputs.backend == 'true'
