@@ -11,9 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - uses: dorny/paths-filter@v3
+      # TODO: predicate-quantifier param only available in this commit, which is not includes in latest version v3.0.2. Update to vNext when available
+      - uses: dorny/paths-filter@668c092af3649c4b664c54e4b704aa46782f6f7c
         id: filter
         with:
+          predicate-quantifier: some
+          list-files: json
           filters: |
             backend:
               - 'backend/**'
