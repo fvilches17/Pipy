@@ -15,7 +15,7 @@ jobs:
       - uses: dorny/paths-filter@668c092af3649c4b664c54e4b704aa46782f6f7c
         id: filter
         with:
-          predicate-quantifier: some
+          # predicate-quantifier: some
           list-files: json
           filters: |
             backend:
