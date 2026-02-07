@@ -10,15 +10,14 @@ jobs:
     permissions:
       pull-requests: read
     steps:
-      # TODO: predicate-quantifier param only available in this commit, which is not includes in latest version v3.0.2. Update to vNext when available
+      # TODO: predicate-quantifier param only available in this commit, which is not includes in latest version v3.0.2. Update to vNext when available.
       - uses: dorny/paths-filter@668c092af3649c4b664c54e4b704aa46782f6f7c
         id: filter
         with:
           predicate-quantifier: every
-          list-files: json
           filters: |
             backend:
-              - 'backend/**'
+              - '{.editorconfig,*.slnx,backend/**}'
               - '!**/*.md'
             frontend:
               - 'frontend/**'
