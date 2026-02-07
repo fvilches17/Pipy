@@ -17,4 +17,4 @@ jobs:
       - name: Say Hello
         shell: pwsh
         run: |
-          ./.github/scripts/greet.ps1 -Name "${{ inputs.greeting }}"
+          ./.github/scripts/greet-v1.ps1 -Name "${{ inputs.greeting }}"
