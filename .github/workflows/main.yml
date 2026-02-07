@@ -21,7 +21,6 @@ jobs:
               - 'backend/**'
               - '!backend/**/*.md'
             frontend:
-              - 'frontend/**'
               - '!frontend/**/*.md'
 
       - name: backend tests
