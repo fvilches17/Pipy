@@ -20,8 +20,10 @@ jobs:
           filters: |
             backend:
               - 'backend/**'
+              - '!backend/**/*.md'
             frontend:
               - 'frontend/**'
+              - '!frontend/**/*.md'
 
       - name: backend tests
         if: steps.filter.outputs.backend == 'true'
