@@ -17,11 +17,17 @@ jobs:
           predicate-quantifier: every
           filters: |
             backend:
+              # Include
               - '{.editorconfig,*.slnx,backend/**}'
+              
+              # Exclude
               - '!**/*.md'
               - '!docs/**'
             frontend:
+              # Include
               - 'frontend/**'
+
+              # Exclude
               - '!**/*.md'
               - '!docs/**'
 
