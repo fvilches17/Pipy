@@ -19,9 +19,11 @@ jobs:
             backend:
               - '{.editorconfig,*.slnx,backend/**}'
               - '!**/*.md'
+              - '!docs/**'
             frontend:
               - 'frontend/**'
               - '!**/*.md'
+              - '!docs/**'
 
       - name: backend tests
         if: steps.filter.outputs.backend == 'true'
