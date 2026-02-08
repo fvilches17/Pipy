@@ -10,6 +10,48 @@ jobs:
     permissions:
       pull-requests: read
     steps:
+      - name: Map paths to filter patterns
+        id: map-paths-filter-patterns
+        shell: pwsh
+        run: |
+          function Convert-ArrayToPattern {
+            param (
+              [string[]]$Array
+            )
+            $pattern = '- {'
+            $pattern += ($Array -join ',')
+            $pattern += '}'
+            return $pattern
+          }
+
+          # Define include and exclude patterns
+          $BackendInclude = @(
+            '.editorconfig', 
+            '*.slnx', 
+            'backend/**'
+          )
+          $BackendExclude = @(
+            '**/*.md'
+          )
+          $FrontendInclude = @(
+            'frontend/**'
+          )
+          $FrontendExclude = @(
+            '**/*.md'
+          )
+
+          # Convert arrays to glob patterns
+          $BackendIncludeGlobPattern = Convert-ArrayToPattern -Array $BackendInclude
+          $BackendExcludeGlobPattern = Convert-ArrayToPattern -Array $BackendExclude
+          $FrontendIncludeGlobPattern = Convert-ArrayToPattern -Array $FrontendInclude
+          $FrontendExcludeGlobPattern = Convert-ArrayToPattern -Array $FrontendExclude
+
+          # Set output variables
+          Write-Output "backend-include=$BackendIncludeGlobPattern" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          Write-Output "backend-exclude=$BackendExcludeGlobPattern" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          Write-Output "frontend-include=$FrontendIncludeGlobPattern" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          Write-Output "frontend-exclude=$FrontendExcludeGlobPattern" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
       # TODO: predicate-quantifier param only available in this commit, which is not includes in latest version v3.0.2. Update to vNext when available
       - uses: dorny/paths-filter@668c092af3649c4b664c54e4b704aa46782f6f7c
         id: filter
@@ -17,11 +59,11 @@ jobs:
           predicate-quantifier: every
           filters: |
             backend:
-              - '{.editorconfig,*.slnx,backend/**}'
-              - '!**/*.md'
+              ${{ steps.map-paths-filter-patterns.outputs.backend-include }}
+              ${{ steps.map-paths-filter-patterns.outputs.backend-exclude }}
             frontend:
-              - 'frontend/**'
-              - '!**/*.md'
+              ${{ steps.map-paths-filter-patterns.outputs.frontend-include }}
+              ${{ steps.map-paths-filter-patterns.outputs.frontend-exclude }}
 
       - name: backend tests
         if: steps.filter.outputs.backend == 'true'
