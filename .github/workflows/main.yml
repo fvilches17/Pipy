@@ -17,11 +17,20 @@ jobs:
           predicate-quantifier: every
           filters: |
             backend:
-              - '{.editorconfig,*.slnx,backend/**}'
+              # Include
+              - '{**.editorconfig,*.slnx,backend/**}'
+              
+              # Exclude
               - '!**/*.md'
+              - '!docs/**'
+              - '!frontend/**'
             frontend:
+              # Include
               - 'frontend/**'
+
+              # Exclude
               - '!**/*.md'
+              - '!docs/**'
 
       - name: backend tests
         if: steps.filter.outputs.backend == 'true'
