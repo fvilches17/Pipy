@@ -10,30 +10,78 @@ jobs:
     permissions:
       pull-requests: read
     steps:
-      # TODO: predicate-quantifier param only available in this commit, which is not includes in latest version v3.0.2. Update to vNext when available
-      - uses: dorny/paths-filter@668c092af3649c4b664c54e4b704aa46782f6f7c
-        id: filter
+      - name: Map paths filter patterns
+        id: map-paths-filter-patterns
+        shell: pwsh
+        run: |
+          function Convert-ArrayToPattern {
+            param (
+              [string[]]$Array
+            )
+            $pattern = "- '{"
+            $pattern += ($Array -join ',')
+            $pattern += "}'"
+            return $pattern
+          }
+
+          # Define inclusions and exclusions
+          $lawvuInclude = @(
+            '.github/actions/**',
+            '.github/workflows/pr.validations.yml',
+            'infra/app/queueWorker/resources/**',
+            'infra/app/scheduledWorker/resources/**',
+            'LawVu*/**',
+            'tests/**',
+            '.editorconfig',
+            'ci.runsettings',
+            'Directory.Build.props',
+            'Directory.Packages.props',
+            'global.json',
+            'globalsettings*.json',
+            '*.sln',
+            '*.slnf',
+            '*.slnx',
+            'postsharp.config'
+          )
+          $globalSearchInclude = @(
+            '.github/actions/**',
+            '.github/workflows/pr.validations.yml',
+            'GlobalSearch/**'
+            '.editorconfig'
+          )
+
+          # Convert arrays to glob patterns
+          $lawvuIncludeGlobPattern = Convert-ArrayToPattern -Array $lawvuInclude
+          $globalSearchIncludeGlobPattern = Convert-ArrayToPattern -Array $globalSearchInclude
+
+          # Set output variables
+          Write-Output "lawvu-include=$lawvuIncludeGlobPattern" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          Write-Output "global-search-include=$globalSearchIncludeGlobPattern" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Check changed code paths
+        uses: dorny/paths-filter@668c092af3649c4b664c54e4b704aa46782f6f7c # TODO: This commit is more recent than the latest version tag v3.0.2. It's needed for the 'predicate-quantifier' param. Update to a newer version once a new version tag is available.
+        id: paths-filter
         with:
           predicate-quantifier: every
           filters: |
-            backend:
+            lawvu:
               # Include
-              - '{.editorconfig,*.slnx,backend/**,LawVu*/**}'
-              
+              ${{ steps.map-paths-filter-patterns.outputs.lawvu-include }}
               # Exclude
               - '!**/*.md'
-            frontend:
+              - '!**/docs/**'
+              - '!LawVu.AppHost/**'
+            global-search:
               # Include
-              - 'frontend/**'
-
+              ${{ steps.map-paths-filter-patterns.outputs.global-search-include }}
               # Exclude
               - '!**/*.md'
-              - '!docs/**'
+              - '!**/docs/**'
 
-      - name: backend tests
-        if: steps.filter.outputs.backend == 'true'
-        run: echo "Running backend tests..."
+      - name: lawvu tests
+        if: steps.paths-filter.outputs.lawvu == 'true'
+        run: echo "Running lawvu tests..."
 
-      - name: frontend tests
-        if: steps.filter.outputs.frontend == 'true'
-        run: echo "Running frontend tests..."
+      - name: global search tests
+        if: steps.paths-filter.outputs.global-search == 'true'
+        run: echo "Running global search tests..."
