@@ -1,6 +1,6 @@
 root = true
 
-# C# files.
+# C# files
 [*.cs]
 
 # Prefer file-scoped namespaces
