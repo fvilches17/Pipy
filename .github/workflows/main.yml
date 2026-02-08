@@ -59,7 +59,6 @@ jobs:
           predicate-quantifier: every
           filters: |
             backend:
-              - '{.editorconfig,*.slnx,backend/**}'
               ${{ steps.map-paths-filter-patterns.outputs.backend-include }}
               ${{ steps.map-paths-filter-patterns.outputs.backend-exclude }}
             frontend:
