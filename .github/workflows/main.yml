@@ -59,11 +59,24 @@ jobs:
           predicate-quantifier: every
           filters: |
             backend:
-              ${{ steps.map-paths-filter-patterns.outputs.backend-include }}
-              ${{ steps.map-paths-filter-patterns.outputs.backend-exclude }}
+              - '{.editorconfig,*.slnx,backend/**}'
+              - '{!**/*.md,!docs/**}'
             frontend:
-              ${{ steps.map-paths-filter-patterns.outputs.frontend-include }}
-              ${{ steps.map-paths-filter-patterns.outputs.frontend-exclude }}
+              - 'frontend/**'
+              - '{!**/*.md,!docs/**}'
+
+      # # TODO: predicate-quantifier param only available in this commit, which is not includes in latest version v3.0.2. Update to vNext when available
+      # - uses: dorny/paths-filter@668c092af3649c4b664c54e4b704aa46782f6f7c
+      #   id: filter
+      #   with:
+      #     predicate-quantifier: every
+      #     filters: |
+      #       backend:
+      #         ${{ steps.map-paths-filter-patterns.outputs.backend-include }}
+      #         ${{ steps.map-paths-filter-patterns.outputs.backend-exclude }}
+      #       frontend:
+      #         ${{ steps.map-paths-filter-patterns.outputs.frontend-include }}
+      #         ${{ steps.map-paths-filter-patterns.outputs.frontend-exclude }}
 
       - name: backend tests
         if: steps.filter.outputs.backend == 'true'
