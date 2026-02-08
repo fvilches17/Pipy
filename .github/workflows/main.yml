@@ -18,39 +18,39 @@ jobs:
             param (
               [string[]]$Array
             )
-            $pattern = '- {'
+            $pattern = "- '{"
             $pattern += ($Array -join ',')
-            $pattern += '}'
+            $pattern += "}'"
             return $pattern
           }
 
-          # Define include and exclude patterns
-          $BackendInclude = @(
+          # Define inclusions and exclusions
+          $backendInclude = @(
             '.editorconfig', 
             '*.slnx', 
             'backend/**'
           )
-          $BackendExclude = @(
+          $backendExclude = @(
             '**/*.md'
           )
-          $FrontendInclude = @(
+          $frontendInclude = @(
             'frontend/**'
           )
-          $FrontendExclude = @(
+          $frontendExclude = @(
             '**/*.md'
           )
 
           # Convert arrays to glob patterns
-          $BackendIncludeGlobPattern = Convert-ArrayToPattern -Array $BackendInclude
-          $BackendExcludeGlobPattern = Convert-ArrayToPattern -Array $BackendExclude
-          $FrontendIncludeGlobPattern = Convert-ArrayToPattern -Array $FrontendInclude
-          $FrontendExcludeGlobPattern = Convert-ArrayToPattern -Array $FrontendExclude
+          $backendIncludeGlobPattern = Convert-ArrayToPattern -Array $backendInclude
+          $backendExcludeGlobPattern = Convert-ArrayToPattern -Array $backendExclude
+          $frontendIncludeGlobPattern = Convert-ArrayToPattern -Array $frontendInclude
+          $frontendExcludeGlobPattern = Convert-ArrayToPattern -Array $frontendExclude
 
           # Set output variables
-          Write-Output "backend-include=$BackendIncludeGlobPattern" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
-          Write-Output "backend-exclude=$BackendExcludeGlobPattern" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
-          Write-Output "frontend-include=$FrontendIncludeGlobPattern" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
-          Write-Output "frontend-exclude=$FrontendExcludeGlobPattern" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          Write-Output "backend-include=$backendIncludeGlobPattern" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          Write-Output "backend-exclude=$backendExcludeGlobPattern" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          Write-Output "frontend-include=$frontendIncludeGlobPattern" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          Write-Output "frontend-exclude=$frontendExcludeGlobPattern" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
 
       # TODO: predicate-quantifier param only available in this commit, which is not includes in latest version v3.0.2. Update to vNext when available
       - uses: dorny/paths-filter@668c092af3649c4b664c54e4b704aa46782f6f7c
@@ -59,6 +59,7 @@ jobs:
           predicate-quantifier: every
           filters: |
             backend:
+              - '{.editorconfig,*.slnx,backend/**}'
               ${{ steps.map-paths-filter-patterns.outputs.backend-include }}
               ${{ steps.map-paths-filter-patterns.outputs.backend-exclude }}
             frontend:
