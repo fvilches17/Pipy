@@ -18,12 +18,10 @@ jobs:
           filters: |
             backend:
               # Include
-              - '{**.editorconfig,*.slnx,backend/**}'
+              - '{.editorconfig,*.slnx,backend/**,LawVu*/**}'
               
               # Exclude
               - '!**/*.md'
-              - '!docs/**'
-              - '!frontend/**'
             frontend:
               # Include
               - 'frontend/**'
