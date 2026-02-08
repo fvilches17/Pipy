@@ -18,7 +18,7 @@ jobs:
           filters: |
             backend:
               # Include
-              - '{**.editorconfig,*.slnx,backend/**}'
+              - '{**.editorconfig,*.slnx,backend/**,frontend/bar.txt}'
               
               # Exclude
               - '!**/*.md'
