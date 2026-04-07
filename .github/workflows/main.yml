@@ -10,6 +10,10 @@ jobs:
     permissions:
       pull-requests: read
     steps:
+      - name: Print Run Number
+        run: |
+          echo "${{ github.run_number }}"
+      
       - name: Print Json Foo
         run: |
           echo "${{ fromJSON('{"foo": "barrrrrrr"}').foo }}"
