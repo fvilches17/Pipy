@@ -12,3 +12,6 @@ jobs:
     steps:
       - name: Print FOO secret
         run: echo "${{ secrets.FOO }}"
+      
+      - name: Print BAR secret
+        run: echo "${{ secrets.BAR }}"
