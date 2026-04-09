@@ -1,25 +1,49 @@
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
+    inputs:
+      skip-run:
+        default: false
+        type: boolean
 
 jobs:
-  run:
+  job-a:
     runs-on: ubuntu-slim
-    permissions:
-      pull-requests: read
+    if: ${{ inputs.skip-run == 'false' }}
+    strategy:
+      matrix:
+        id: [1, 2]
     steps:
-      - name: Print Run Number
+      - run: echo ${{ matrix.id }}
+  
+  job-b:
+    runs-on: ubuntu-slim
+    needs: job-a
+    strategy:
+      matrix:
+        id: [3, 4]
+    steps:
+      - run: echo ${{ matrix.id }}
+  
+  evaluate-run:
+    runs-on: ubuntu-slim
+    needs: job-b
+    if: ${{ always() }}
+    steps:
+      - name: Evaluate Run
+        shell: pwsh
         run: |
-          echo "${{ github.run_number }}"
-      
-      - name: Print Json Foo
-        run: |
-          echo "${{ fromJSON('{"foo": "barrrrrrr"}').foo }}"
-      
-      - name: Print Json Baz
-        run: |
-          echo "${{ fromJSON('{"baz": "quxx"}').ohno }}"
-      
-      
+          if ($${{ inputs.skip-run }}) {
+            Write-Host "Run skipped, exiting ..."
+            exit 0
+          }
+
+          $jobBResult = "${{ needs.job-b.result }}"
+          Write-Host "Job B result is $jobBResult"
+
+          if ($jobBResult -eq "success") {
+            Write-Host "Run is successful"
+            exit 0
+          }
+
+          Write-Error "Run is not successful"
+          exit 1
