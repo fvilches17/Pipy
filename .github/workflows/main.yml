@@ -8,7 +8,7 @@ on:
 jobs:
   job-a:
     runs-on: ubuntu-slim
-    if: ${{ inputs.skip-run == 'false' }}
+    if: ${{ github.event.inputs.skip-run == 'false' }}
     strategy:
       matrix:
         id: [1, 2]
