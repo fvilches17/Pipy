@@ -14,6 +14,7 @@ jobs:
         id: [1, 2]
     steps:
       - run: echo ${{ matrix.id }}
+      # - run: dotnet build # comment me in if you want to fail this job
   
   job-b:
     runs-on: ubuntu-slim
@@ -23,7 +24,7 @@ jobs:
         id: [3, 4]
     steps:
       - run: echo ${{ matrix.id }}
-      - run: dotnet build
+      # - run: dotnet build # comment me in if you want to fail this job
   
   evaluate-run:
     runs-on: ubuntu-slim
