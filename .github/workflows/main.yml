@@ -33,18 +33,22 @@ jobs:
       - name: Evaluate Run
         shell: pwsh
         run: |
-          if ($${{ inputs.skip-run }}) {
-            Write-Host "Run skipped, exiting ..."
+          #!/usr/bin/env bash
+
+          set -e
+          
+          if [[ "${{ inputs.skip-run }}" == "true" ]]; then
+            echo "Run skipped, exiting ..."
             exit 0
-          }
-
-          $jobBResult = "${{ needs.job-b.result }}"
-          Write-Host "Job B result is $jobBResult"
-
-          if ($jobBResult -eq "success") {
-            Write-Host "Run is successful"
+          fi
+          
+          jobBResult="${{ needs.job-b.result }}"
+          echo "Job B result is $jobBResult"
+          
+          if [[ "$jobBResult" == "success" ]]; then
+            echo "Run is successful"
             exit 0
-          }
-
-          Write-Error "Run is not successful"
+          fi
+          
+          echo "Run is not successful" >&2
           exit 1
