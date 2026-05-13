@@ -1,54 +1,8 @@
 on:
   workflow_dispatch:
-    inputs:
-      skip-run:
-        default: false
-        type: boolean
 
 jobs:
   job-a:
-    runs-on: ubuntu-slim
-    if: ${{ github.event.inputs.skip-run == 'false' }}
-    strategy:
-      matrix:
-        id: [1, 2]
+    runs-on: ubuntu-latest
     steps:
-      - run: echo ${{ matrix.id }}
-      # - run: dotnet build # comment me in if you want to fail this job
-  
-  job-b:
-    runs-on: ubuntu-slim
-    needs: job-a
-    strategy:
-      matrix:
-        id: [3, 4]
-    steps:
-      - run: echo ${{ matrix.id }}
-      # - run: dotnet build # comment me in if you want to fail this job
-  
-  evaluate-run:
-    runs-on: ubuntu-slim
-    needs: job-b
-    if: ${{ always() }}
-    steps:
-      - name: Evaluate Run
-        run: |
-          #!/usr/bin/env bash
-
-          set -e
-          
-          if [[ "${{ inputs.skip-run }}" == "true" ]]; then
-            echo "Run skipped, exiting ..."
-            exit 0
-          fi
-          
-          jobBResult="${{ needs.job-b.result }}"
-          echo "Job B result is $jobBResult"
-          
-          if [[ "$jobBResult" == "success" ]]; then
-            echo "Run is successful"
-            exit 0
-          fi
-          
-          echo "Run is not successful" >&2
-          exit 1
+      - run: dotnet --info
