@@ -6,4 +6,5 @@ jobs:
   job-a:
     runs-on: ubuntu-latest
     steps:
-      - run: hashFiles('**/packages.lock.json')
+      - run: |
+          echo "hashFiles result: ${{ hashFiles('**/packages.lock.json') }}"
