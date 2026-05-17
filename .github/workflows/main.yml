@@ -1,8 +1,9 @@
 on:
   workflow_dispatch:
+  push:
 
 jobs:
   job-a:
     runs-on: ubuntu-latest
     steps:
-      - run: dotnet --info
+      - run: hashFiles('**/packages.lock.json')
