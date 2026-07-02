@@ -1,10 +1,60 @@
+name: Create New Wiki Page
+
 on:
   workflow_dispatch:
-  push:
+    inputs:
+      wiki-title:
+        description: 'The title of your new Wiki page'
+        required: true
+        type: string
+
+permissions:
+  contents: write
 
 jobs:
-  job-a:
-    runs-on: ubuntu-latest
+  create-page:
+    runs-on: ubuntu-slim
+
     steps:
-      - run: |
-          echo "hashFiles result: ${{ hashFiles('**/packages.lock.json') }}"
+      - name: Configure Git
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@://github.com"
+
+      - name: Clone Wiki Repository
+        env:
+          ACTION_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          WIKI_URL="https://x-access-token:${ACTION_TOKEN}@github.com/${{ github.repository }}.wiki.git"
+          git clone "$WIKI_URL" wiki-repo
+
+      - name: Generate New Page
+        env:
+          RAW_TITLE: ${{ inputs.wiki-title }}
+        run: |
+          cd wiki-repo
+          
+          # Convert spaces to hyphens and clean up special characters for a safe filename
+          # Example: "My New Page" becomes "My-New-Page.md"
+          FILENAME=$(echo "$RAW_TITLE" | tr ' ' '-' | sed 's/[^a-zA-Z0-9_-]//g').md
+          
+          # Create the file with the user's title as an H1 heading
+          echo "# $RAW_TITLE" > "$FILENAME"
+          echo "" >> "$FILENAME"
+          echo "This page was dynamically created by GitHub Actions." >> "$FILENAME"
+          echo "Created on: $(date)" >> "$FILENAME"
+          
+          echo "Successfully created file: $FILENAME"
+
+      - name: Push Changes to Wiki
+        run: |
+          cd wiki-repo
+          git add .
+          
+          if git diff-index --quiet HEAD --; then
+            echo "No changes detected."
+          else
+            # Includes the user's title in the git commit message
+            git commit -m "docs: create new wiki page '${{ inputs.wiki-title }}'"
+            git push origin HEAD
+          fi
