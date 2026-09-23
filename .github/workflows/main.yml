@@ -9,7 +9,12 @@ on:
     inputs:
       foo:
         type: string
-        description: My name is Jeff
+        description: |
+          # Some heading
+          Some **description**.
+          ```csharp
+          Console.WriteLine("Yolo");
+          ```
 
 permissions:
   contents: write
