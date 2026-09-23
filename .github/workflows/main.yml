@@ -9,12 +9,6 @@ on:
     inputs:
       foo:
         type: string
-        description: |
-          # Some heading
-          Some **description**.
-          ```csharp
-          Console.WriteLine("Yolo");
-          ```
 
 permissions:
   contents: write
