@@ -1,4 +1,4 @@
-name: Yolo
+name: Main
 description: "My name is Jeff"
 
 on:
@@ -6,6 +6,10 @@ on:
     branches: 
       - main
   workflow_dispatch:
+    inputs:
+      foo:
+        type: string
+        description: My name is Jeff
 
 permissions:
   contents: write
