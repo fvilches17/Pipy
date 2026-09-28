@@ -1,5 +1,4 @@
 name: Main
-description: "My name is Jeff"
 
 on:
   push:
