@@ -1,4 +1,5 @@
 name: Main
+run-name: Main - ${{ inputs.foo }} 
 
 on:
   push:
