@@ -13,11 +13,14 @@ permissions:
   contents: write
 
 jobs:
-  create-page:
+  run:
     runs-on: ubuntu-slim
 
     steps:
-      - run: az --version 
-        name: az version
-      - run: az bicep version 
-        name: bicep version
+      - name: Summary
+        run: |
+          cat << EOF >> "$GITHUB_STEP_SUMMARY"
+          Release
+          
+          <h1 style="font-size: 3rem">${RELEASE_NUMBER}</h1>
+          EOF
