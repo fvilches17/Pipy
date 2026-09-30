@@ -19,11 +19,12 @@ jobs:
 
     steps:
       - name: Summary
-        env:
-          RELEASE_NUMBER: 123.456
         run: |
-          cat << EOF >> "$GITHUB_STEP_SUMMARY"
-          Release
+          ahead=2
+          behind=1
           
-          <h1 style="font-size: 3rem">${RELEASE_NUMBER}</h1>
+          cat << EOF
+          Response:
+            target-branch-ahead-count:  ${ahead}
+            target-branch-behind-count: ${behind}
           EOF
