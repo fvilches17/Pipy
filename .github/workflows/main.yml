@@ -18,6 +18,8 @@ jobs:
 
     steps:
       - name: Summary
+        env:
+          RELEASE_NUMBER: 123.456
         run: |
           cat << EOF >> "$GITHUB_STEP_SUMMARY"
           Release
