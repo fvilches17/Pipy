@@ -15,3 +15,6 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - run: echo "doing something ..."
+        if: github.event_name == 'pull_request'
+      
+      - run: echo "doing something else ..."
