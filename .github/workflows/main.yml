@@ -14,7 +14,12 @@ jobs:
     name: yolo
     runs-on: ubuntu-slim
     steps:
-      - run: echo "doing something ..."
-        if: github.event_name == 'pull_request'
+      - run: |
+          echo "doing something ..."
+          echo "testFilter=foooo" >> "$GITHUB_OUTPUT"
+        if: github.event_name != 'pull_request'
+        id: something
       
-      - run: echo "doing something else ..."
+      - run: |
+          echo "doing something else ..."
+          echo "${{ steps.something.outputs.testFilter }}"
