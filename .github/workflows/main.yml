@@ -8,5 +8,15 @@ jobs:
     name: yolo
     runs-on: ubuntu-slim
     steps:
-      - run: echo "foo"
+      - name: Run validation tests
+        run: |
+          # Simulate your test logic here
+          echo "Validator failed on component X" > error_summary.txt
+          exit 1 # Forcing a failure for our example
 
+      - name: Upload Alert Data
+        if: always() 
+        uses: actions/upload-artifact@v7
+        with:
+          name: alert-context
+          path: error_summary.txt
