@@ -15,12 +15,55 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - run: |
-          echo "doing something ..."
-          echo "testFilter=foooo" >> "$GITHUB_OUTPUT"
-        if: github.event_name == 'pull_request'
-        id: something
-      
-      - run: |
-          echo "doing something else ..."
-          echo "${{ steps.something.outputs.testFilter }}"
-          echo "done"
+          test_matrix_yaml=$(cat <<'YAML'
+          - name: unit-tests-group-1
+            runner: lawvu-ubuntu-24.04-16core
+            projects:
+              - LawVu.Admin.Api.Tests
+              - LawVu.Business.Tests
+              - LawVu.Core.Api.Tests
+              - LawVu.Core.Metadata.Api.Tests
+              - LawVu.Core.Standard.Tests
+              - LawVu.Core.Webhook.Api.Tests
+              - LawVu.Core.Webhooks.Tests
+              - LawVu.DataWorker.Manager.Tests
+              - LawVu.DataWorker.Runner.Tests
+              - LawVu.Documents.Standard.Tests
+              - LawVu.EventStream.Tests
+              - LawVu.ExportGenerator.Tests
+              - LawVu.Integrations.Tests
+              - LawVu.Messaging.Standard.Tests
+              - LawVu.QueueWorker.Runner.Tests
+              - LawVu.Repository.Tests
+              - LawVu.ScheduledWorker.Runner.Tests
+              - LawVu.ServiceDefaults.Tests
+          
+          - name: integration-tests-group-1
+            runner: lawvu-ubuntu-24.04-16core
+            projects:
+              - LawVu.Core.Api.IntegrationTests
+          
+          - name: integration-tests-group-2
+            runner: lawvu-ubuntu-24.04-16core
+            projects:
+              - LawVu.QueueWorker.Runner.IntegrationTests
+          
+          - name: integration-tests-group-3
+            runner: lawvu-ubuntu-24.04-16core
+            projects:
+              - LawVu.Core.Webhook.Api.IntegrationTests
+              - LawVu.Data.Core.Tests
+              - LawVu.Repository.IntegrationTests
+              - LawVu.ScheduledWorker.Runner.IntegrationTests
+          YAML
+          )
+          
+          test_matrix=$(
+              yq -o=json '.' <<< "$test_matrix_yaml"
+          )
+          
+          projects_total=$(
+              jq '[.[].projects | length] | add' <<< "$test_matrix"
+          )
+          echo "Total number of test projects: $projects_total"
+
