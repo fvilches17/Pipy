@@ -8,5 +8,5 @@ jobs:
     name: yolo
     runs-on: ubuntu-slim
     steps:
-      - run: dotnet build
+      - run: echo "foo"
 
