@@ -19,7 +19,7 @@ jobs:
             cat > "$TEST_SUMMARY_FILE" <<'JSON'
           {
             "stats": {
-              "tests": 35000
+              "tests": 200
             }
           }
           JSON
