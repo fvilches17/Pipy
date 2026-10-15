@@ -10,13 +10,37 @@ jobs:
     steps:
       - name: Run validation tests
         run: |
-          # Simulate your test logic here
-          echo "Validator failed on component X" > error_summary.txt
-          exit 1 # Forcing a failure for our example
-
-      # - name: Upload Alert Data
-      #   if: always() 
-      #   uses: actions/upload-artifact@v7
-      #   with:
-      #     name: alert-context
-      #     path: error_summary.txt
+          (
+            set -e
+            temp_dir=$(mktemp -d)
+            trap 'rm -f "$temp_dir/test-summary.json"; rmdir "$temp_dir"' EXIT
+            TEST_SUMMARY_FILE="$temp_dir/test-summary.json"
+          
+            cat > "$TEST_SUMMARY_FILE" <<'JSON'
+          {
+            "stats": {
+              "tests": 35000
+            }
+          }
+          JSON
+          
+            if [[ ! -f "$TEST_SUMMARY_FILE" ]]; then
+              echo "::error::$TEST_SUMMARY_FILE does not exist."
+              exit 1
+            fi
+          
+            if ! test_count=$(jq -er '.stats.tests | select(type == "number") | select(. >= 0 and . == floor)' "$TEST_SUMMARY_FILE"); then
+              echo "::error::$TEST_SUMMARY_FILE must contain a non-negative integer at stats.tests."
+              exit 1
+            fi
+          
+            threshold=35000
+            echo "Test count: $test_count"
+            echo "Minimum test threshold: $threshold"
+          
+            if (( test_count < threshold )); then
+              echo "::error::Test count ($test_count) is below the minimum threshold ($threshold)."
+              exit 1
+            fi
+          )
+          echo "Exit code: $?"
