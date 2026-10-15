@@ -1,3 +1,3 @@
 # Pipy
 
-Playground.
+Playground
