@@ -2,6 +2,9 @@ name: Main
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
   run:
@@ -9,7 +12,9 @@ jobs:
     steps:
       - name: Setup Java JDK
         uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: latest
         
-      - run: |
-          echo "foo"
+      - run: java --version
         
