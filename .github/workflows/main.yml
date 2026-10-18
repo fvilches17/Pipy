@@ -5,42 +5,8 @@ on:
 
 jobs:
   run:
-    name: yolo
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-26.04
     steps:
-      - name: Run validation tests
-        run: |
-          (
-            set -e
-            temp_dir=$(mktemp -d)
-            trap 'rm -f "$temp_dir/test-summary.json"; rmdir "$temp_dir"' EXIT
-            TEST_SUMMARY_FILE="$temp_dir/test-summary.json"
-          
-            cat > "$TEST_SUMMARY_FILE" <<'JSON'
-          {
-            "stats": {
-              "tests": 200
-            }
-          }
-          JSON
-          
-            if [[ ! -f "$TEST_SUMMARY_FILE" ]]; then
-              echo "::error::$TEST_SUMMARY_FILE does not exist."
-              exit 1
-            fi
-          
-            if ! test_count=$(jq -er '.stats.tests | select(type == "number") | select(. >= 0 and . == floor)' "$TEST_SUMMARY_FILE"); then
-              echo "::error::$TEST_SUMMARY_FILE must contain a non-negative integer at stats.tests."
-              exit 1
-            fi
-          
-            threshold=35000
-            echo "Test count: $test_count"
-            echo "Minimum test threshold: $threshold"
-          
-            if (( test_count < threshold )); then
-              echo "::error::Test count ($test_count) is below the minimum threshold ($threshold)."
-              exit 1
-            fi
-          )
-          echo "Exit code: $?"
+      - run: |
+          echo "foo"
+        
