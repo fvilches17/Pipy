@@ -8,13 +8,7 @@ on:
 
 jobs:
   run:
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
     steps:
-      - name: Setup Java JDK
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: 21
-        
-      - run: java --version
+      - run: dotnet --version
         
