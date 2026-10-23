@@ -10,5 +10,5 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - run: dotnet --version
+      - run: dotnet tool run dotnetsay
         
