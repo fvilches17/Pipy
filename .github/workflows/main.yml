@@ -10,5 +10,6 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
+      - run: dotnet tool restore
       - run: dotnet tool run dotnetsay
         
