@@ -13,6 +13,9 @@ jobs:
       - uses: actions/checkout@v7
         name: checkout
         
+      - run: dotnet tool restore
+        name: restore
+      
       - run: dotnet tool run dotnetsay
         name: dotnetsay
         
