@@ -2,20 +2,21 @@ name: Main
 
 on:
   workflow_dispatch:
-  push:
+  pull_request:
     branches:
       - main
+  # push:
+  #   branches:
+  #     - main
 
 jobs:
-  run:
-    runs-on: ubuntu-latest
+  job-a:
+    runs-on: ubuntu-slim
     steps:
-      - uses: actions/checkout@v7
-        name: checkout
-        
-      - run: dotnet tool restore
-        name: restore
-      
-      - run: dotnet tool run dotnetsay
-        name: dotnetsay
+      - run: echo "foo"
+  job-b:
+    runs-on: ubuntu-slim
+    needs: job-a
+    steps:
+      - run: echo "foo"
         
