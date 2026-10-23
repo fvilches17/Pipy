@@ -12,6 +12,7 @@ on:
 jobs:
   job-a:
     runs-on: ubuntu-slim
+    if: ${{ '1' == '0' }}
     steps:
       - run: echo "foo"
   job-b:
