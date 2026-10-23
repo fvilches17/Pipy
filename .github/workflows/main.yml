@@ -11,5 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        name: checkout
+        
       - run: dotnet tool run dotnetsay
+        name: dotnetsay
         
