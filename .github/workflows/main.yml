@@ -1,4 +1,4 @@
-name: Main
+name: Mainyyyy
 
 on:
   workflow_dispatch:
@@ -10,4 +10,4 @@ jobs:
   job-a:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "foo"        
+      - run: echo ${{github.workflow}}        
