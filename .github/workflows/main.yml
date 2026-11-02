@@ -2,21 +2,12 @@ name: Main
 
 on:
   workflow_dispatch:
-  pull_request:
+  push:
     branches:
       - main
-  # push:
-  #   branches:
-  #     - main
 
 jobs:
   job-a:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     steps:
-      - run: echo "foo"
-  job-b:
-    runs-on: ubuntu-slim
-    needs: job-a
-    steps:
-      - run: echo "foo"
-        
+      - run: echo "foo"        
