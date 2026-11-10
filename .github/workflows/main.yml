@@ -1,5 +1,8 @@
 on:
   workflow_dispatch:
+    inputs:
+      yolo:
+        type: boolean
   pull_request:
   push:
     branches:
@@ -8,5 +11,8 @@ on:
 jobs:
   run:
     runs-on: ubuntu-latest
+    env:
+      DO_IT: ${{ github.event.inputs.yolo == 'true' || github.event_name == 'push' }}
     steps:
-      - run: ruby --version
+      - run: echo "doing it because ${{ env.DO_IT }}"
+        if: ${{ !cancelled() && env.DO_IT }}
