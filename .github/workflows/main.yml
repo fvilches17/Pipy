@@ -15,4 +15,4 @@ jobs:
       DO_IT: ${{ github.event.inputs.yolo == 'true' || github.event_name == 'push' }}
     steps:
       - run: echo "doing it because ${{ env.DO_IT }}"
-        if: ${{ !cancelled() && env.DO_IT }}
+        if: ${{ !cancelled() && env.DO_IT == 'true' }}
