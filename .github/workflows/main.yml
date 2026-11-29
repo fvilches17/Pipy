@@ -1,9 +1,5 @@
 on:
   workflow_dispatch:
-    inputs:
-      yolo:
-        type: boolean
-  pull_request:
   push:
     branches:
       - main
@@ -11,8 +7,9 @@ on:
 jobs:
   run:
     runs-on: ubuntu-latest
-    env:
-      DO_IT: ${{ github.event.inputs.yolo == 'true' || github.event_name == 'push' }}
     steps:
-      - run: echo "doing it because ${{ env.DO_IT }}"
-        if: ${{ !cancelled() && env.DO_IT == 'true' }}
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Hello World
+        run: echo "Hello, World!"

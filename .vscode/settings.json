@@ -1,9 +1,14 @@
 {
   "editor.formatOnSave": true,
   "files.associations": {
-    "appsettings*.json": "jsonc",
     "CODEOWNERS": "plaintext"
   },
+  "json.schemaDownload.enable": true,
+  "json.schemaDownload.trustedDomains": {
+    "https://raw.githubusercontent.com/microsoft/": true,
+    "https://xunit.net/schema": true
+  },
+  "prettier.trailingComma": "none",
   // Red Hat YAML extension settings
   "yaml.format.singleQuote": true,
   "yaml.schemas": {
@@ -22,21 +27,6 @@
   },
   "[jsonc]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  // .github/copilot-instructions.md & .github/instructions/**/NAME.instructions.md files
-  "[instructions]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-    "editor.formatOnSave": true,
-    "prettier.embeddedLanguageFormatting": "off"
-  },
-  "[powershell]": {
-    "editor.defaultFormatter": "ms-vscode.powershell"
-  },
-  // .github/prompts/**/NAME.prompt.md files
-  "[prompt]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-    "editor.formatOnSave": true,
-    "prettier.embeddedLanguageFormatting": "off"
   },
   "[yaml]": {
     "editor.defaultFormatter": "redhat.vscode-yaml",
