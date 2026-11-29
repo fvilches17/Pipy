@@ -16,3 +16,9 @@ jobs:
 
       - name: Hello World
         run: echo "Hello, World!"
+
+  check-me:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check me
+        run: echo "Check me!"
