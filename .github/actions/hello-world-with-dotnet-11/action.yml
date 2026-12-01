@@ -27,4 +27,4 @@ runs:
           -e DOTNET_CLI_TELEMETRY_OPTOUT=1 \
           -e DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 \
           "$DOTNET_IMAGE" \
-          dotnet run --file /action/app.cs
+          dotnet run --disable-build-servers --file /action/app.cs
