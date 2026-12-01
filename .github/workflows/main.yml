@@ -8,5 +8,6 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Hello from isolated .NET 11
-        uses: $/.github/actions/hello
+      - run: |
+          Write-Host "The GH actions env var is $env:GITHUB_ACTIONS"
+        shell: pwsh
