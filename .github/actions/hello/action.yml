@@ -1,0 +1,13 @@
+name: hello
+description: Runs the .NET 11 app.cs using the SDK specified by global.json.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-dotnet@v6
+      with:
+        global-json-file: ${{ github.action_path }}/global.json
+
+    - name: Run app.cs
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: dotnet run --file app.cs

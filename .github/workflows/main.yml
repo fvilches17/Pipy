@@ -8,9 +8,5 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-
       - name: Hello from isolated .NET 11
-        uses: $/.github/actions/dotnet-run
-        with:
-          args: --file app.cs
+        uses: $/.github/actions/hello
