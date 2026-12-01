@@ -3,22 +3,10 @@ on:
   push:
     branches:
       - main
-  pull_request:
-    branches:
-      - main
 
 jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7.0.1
-
-      - name: Hello World
-        run: echo "Hello, World!"
-
-  check-me:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check me
-        run: echo "Check me!"
+      - name: Hello from isolated .NET 11
+        uses: $/.github/actions/hello-world-with-dotnet-11
