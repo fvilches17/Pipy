@@ -18,4 +18,4 @@ jobs:
   job-b:
     uses: $/.github/workflows/reusable.execute-csharp-file.yml
     with:
-      file: app.cs
+      file-path: ${{ github.workspace }}/app.cs

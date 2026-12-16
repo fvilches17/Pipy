@@ -1,7 +1,7 @@
 on:
   workflow_call:
     inputs:
-      file:
+      file-path:
         description: 'The file to run with dotnet'
         required: true
         type: string
