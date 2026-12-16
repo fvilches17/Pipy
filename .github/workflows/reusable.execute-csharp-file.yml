@@ -18,4 +18,4 @@ jobs:
         run: dotnet --version
 
       - name: Run .NET file
-        run: dotnet run --file ${{ inputs.file }}
+        run: dotnet run --file ${{ inputs.file-path }}
