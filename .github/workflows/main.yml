@@ -8,10 +8,10 @@ jobs:
   job-a:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7.0.1
 
-      - name: Print .NET version
-        run: dotnet --version
+      - name: Print Node.js version
+        run: node --version
 
   job-b:
     uses: $/.github/workflows/reusable.print-dotnet-version.yml
