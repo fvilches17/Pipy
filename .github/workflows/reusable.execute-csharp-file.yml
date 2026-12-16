@@ -1,0 +1,21 @@
+on:
+  workflow_call:
+    inputs:
+      file:
+        description: 'The file to run with dotnet'
+        required: true
+        type: string
+
+jobs:
+  run-dotnet-file:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+
+      - name: Print .NET version
+        run: dotnet --version
+
+      - name: Run .NET file
+        run: dotnet run --file ${{ inputs.file }}

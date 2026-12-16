@@ -5,25 +5,17 @@ on:
       - main
 
 jobs:
-  run:
+  job-a:
     runs-on: ubuntu-latest
     steps:
-      - name: Check Runner Region
-        run: |
-          # Check if running on Azure (returns region like 'eastus', 'westus2')
-          AZURE_REGION=$(curl -s -m 2 -H "Metadata:true" --noproxy "*" "http://169.254.169" || true)
-          if [ -n "$AZURE_REGION" ]; then
-            echo "Azure Region: $AZURE_REGION"
-            exit 0
-          fi
-    
-          # Check if running on AWS (returns region like 'us-east-1')
-          AWS_TOKEN=$(curl -s -m 2 -X PUT "http://169.254.169" -H "X-aws-ec2-metadata-token-ttl-seconds: 60" || true)
-          if [ -n "$AWS_TOKEN" ]; then
-            AWS_REGION=$(curl -s -m 2 -H "X-aws-ec2-metadata-token: $AWS_TOKEN" "http://169.254.169" || true)
-            echo "AWS Region: $AWS_REGION"
-            exit 0
-          fi
-    
-          echo "Could not determine cloud region via metadata."
+      - uses: actions/checkout@v7
 
+      - uses: actions/setup-dotnet@v6
+
+      - name: Print .NET version
+        run: dotnet --version
+
+  job-b:
+    uses: ./.github/workflows/reusable.execute-csharp-file.yml
+    with:
+      file: app.cs
