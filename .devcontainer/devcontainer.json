@@ -10,11 +10,6 @@
   "postCreateCommand": "git pull --ff-only --quiet || echo 'Skipped git pull (dirty tree, diverged branch, or no upstream)'",
 
   "features": {
-    "ghcr.io/devcontainers/features/azure-cli:1": {
-      "version": "latest",
-      "installBicep": true,
-      "bicepVersion": "latest"
-    },
     "ghcr.io/devcontainers/features/dotnet:2": {
       "version": "11.0.1xx"
     },

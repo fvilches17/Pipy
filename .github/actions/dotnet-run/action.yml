@@ -1,9 +1,0 @@
-name: dotnet-run
-description: Runs `dotnet run` inside a pinned .NET 11 SDK container.
-inputs:
-  args:
-    description: 'Arguments for `dotnet run`, split on whitespace (e.g. "--file app.cs")'
-    required: true
-runs:
-  using: docker
-  image: DOCKERFILE
