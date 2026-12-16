@@ -1,10 +1,5 @@
 on:
   workflow_call:
-    inputs:
-      file-path:
-        description: 'The file to run with dotnet'
-        required: true
-        type: string
 
 jobs:
   run-dotnet-file:
@@ -16,6 +11,3 @@ jobs:
 
       - name: Print .NET version
         run: dotnet --version
-
-      - name: Run .NET file
-        run: dotnet run --file ${{ inputs.file-path }}

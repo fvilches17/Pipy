@@ -16,6 +16,4 @@ jobs:
         run: dotnet --version
 
   job-b:
-    uses: $/.github/workflows/reusable.execute-csharp-file.yml
-    with:
-      file-path: ${{ github.workspace }}/app.cs
+    uses: $/.github/workflows/reusable.print-dotnet-version.yml
