@@ -1,6 +1,6 @@
 on:
   workflow_dispatch:
-  push:
+  pull_request:
     branches:
       - main
 
@@ -15,3 +15,13 @@ jobs:
 
   job-b:
     uses: $/.github/workflows/reusable.print-dotnet-version.yml
+
+  run-checks:
+    name: main
+    needs:
+      - job-a
+      - job-b
+    runs-on: ubuntu-slim
+    steps:
+      - name: Run checks
+        run: echo "Running checks..."
